@@ -42,6 +42,8 @@ Logical model (relational, 3NF, with primary and foreign keys):
 
 ![Logical model for Parts 1 and 2](diagrams/ER_logical_parts1-2.png)
 
+The editable sources for both diagrams are in the same folder: `diagrams/ER_conceptual_parts1-2.drawio` and `diagrams/ER_logical_parts1-2.drawio`. They carry the same entities, columns, keys and relationships as the two images above, and open for editing in [diagrams.net](https://app.diagrams.net) or the draw.io desktop app.
+
 ## How to run it
 
 Requires PostgreSQL with the `btree_gist` extension (it ships with the standard PostgreSQL packages; Part 2 creates it).
