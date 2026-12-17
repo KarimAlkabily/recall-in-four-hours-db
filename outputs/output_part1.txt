@@ -1,0 +1,82 @@
+psql:sql/part1_supply_postgres_v2.sql:8: NOTICE:  table "ingredient_allergen" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:9: NOTICE:  table "ingredient_lot" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:10: NOTICE:  table "allergen" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:11: NOTICE:  table "ingredient" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:12: NOTICE:  table "supplier" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 6
+INSERT 0 12
+INSERT 0 5
+INSERT 0 7
+INSERT 0 19
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     12
+(1 row)
+
+ setval 
+--------
+      5
+(1 row)
+
+ setval 
+--------
+     19
+(1 row)
+
+ lot_id |   ingredient   |        supplier        | supplier_lot_code | received_date | expiry_date | quantity 
+--------+----------------+------------------------+-------------------+---------------+-------------+----------
+      2 | Wheat flour    | Nile Mills             | NM-1115           | 2026-11-15    | 2027-05-15  |   800.00
+      4 | Hazelnuts      | Cairo Nuts Co          | CN-77             | 2026-11-25    | 2027-08-25  |    50.00
+     11 | Milk chocolate | Sweet Valley Chocolate | SV-2015           | 2026-12-03    | 2027-10-03  |   250.00
+(3 rows)
+
+ supplier_id |        supplier        | lot_count 
+-------------+------------------------+-----------
+           1 | Nile Mills             |         7
+           2 | Delta Dairy            |         5
+           3 | Cairo Nuts Co          |         3
+           5 | Sweet Valley Chocolate |         3
+           6 | Giza Egg Farms         |         1
+           4 | New Supplier Ltd       |         0
+(6 rows)
+
+ lot_id |     ingredient      | supplier_lot_code |   status    | allergens 
+--------+---------------------+-------------------+-------------+-----------
+      1 | Wheat flour         | NM-1101           | available   | Gluten
+      2 | Wheat flour         | NM-1115           | quarantined | Gluten
+      3 | Butter              | DD-550            | available   | Milk
+      4 | Hazelnuts           | CN-77             | quarantined | Tree nuts
+      6 | Wheat flour         | NM-1120           | available   | Gluten
+      7 | Wheat flour         | NM-1201           | available   | Gluten
+      8 | Butter              | DD-560            | available   | Milk
+      9 | Butter              | DD-541            | consumed    | Milk
+     10 | Milk chocolate      | SV-2001           | available   | Milk, Soy
+     11 | Milk chocolate      | SV-2015           | quarantined | Milk, Soy
+     12 | Eggs                | GE-88             | available   | Egg
+     13 | Hazelnuts           | CN-81             | available   | Tree nuts
+     17 | Skimmed milk powder | DD-SMP-3          | rejected    | Milk
+(13 rows)
+
+ lot_id | ingredient | supplier_lot_code | expiry_date | days_left 
+--------+------------+-------------------+-------------+-----------
+     12 | Eggs       | GE-88             | 2027-01-10  |        24
+(1 row)
+

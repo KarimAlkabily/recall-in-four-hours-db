@@ -1,0 +1,79 @@
+psql:sql/part2_recipes_postgres.sql:6: NOTICE:  table "recipe_version_ingredient" does not exist, skipping
+DROP TABLE
+psql:sql/part2_recipes_postgres.sql:7: NOTICE:  table "recipe_version" does not exist, skipping
+DROP TABLE
+psql:sql/part2_recipes_postgres.sql:8: NOTICE:  table "recipe" does not exist, skipping
+DROP TABLE
+CREATE EXTENSION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+INSERT 0 4
+INSERT 0 8
+INSERT 0 50
+ setval 
+--------
+      4
+(1 row)
+
+ setval 
+--------
+      8
+(1 row)
+
+ setval 
+--------
+     50
+(1 row)
+
+        recipe         | version_no | effective_from | effective_to | ingredients_with_allergen 
+-----------------------+------------+----------------+--------------+---------------------------
+ Butter Biscuit        |          2 | 2026-07-01     | 2026-11-30   | Butter
+ Butter Biscuit        |          3 | 2026-12-01     |              | Butter
+ Chocolate Chip Cookie |          1 | 2026-03-01     | 2026-10-31   | Butter, Milk chocolate
+ Chocolate Chip Cookie |          2 | 2026-11-01     |              | Butter, Milk chocolate
+ Hazelnut Wafer        |          1 | 2026-01-01     |              | Skimmed milk powder
+ Plain Cracker         |          2 | 2027-01-01     |              | Skimmed milk powder
+(6 rows)
+
+        recipe         | from_version | to_version |     ingredient      | old_qty | new_qty | change  
+-----------------------+--------------+------------+---------------------+---------+---------+---------
+ Butter Biscuit        |            1 |          2 | Butter              |         |   20.00 | ADDED
+ Butter Biscuit        |            1 |          2 | Vegetable margarine |   20.00 |         | REMOVED
+ Butter Biscuit        |            2 |          3 | Vanilla extract     |         |    2.00 | ADDED
+ Butter Biscuit        |            2 |          3 | Butter              |   20.00 |   18.00 | CHANGED
+ Butter Biscuit        |            2 |          3 | Sugar               |   20.00 |   18.00 | CHANGED
+ Butter Biscuit        |            2 |          3 | Wheat flour         |   50.00 |   52.00 | CHANGED
+ Chocolate Chip Cookie |            1 |          2 | Hazelnuts           |         |    5.00 | ADDED
+ Chocolate Chip Cookie |            1 |          2 | Sugar               |   15.00 |   10.00 | CHANGED
+ Plain Cracker         |            1 |          2 | Skimmed milk powder |         |    3.00 | ADDED
+ Plain Cracker         |            1 |          2 | Wheat flour         |   75.00 |   72.00 | CHANGED
+(10 rows)
+
+        recipe         | version_no | effective_from | effective_to 
+-----------------------+------------+----------------+--------------
+ Butter Biscuit        |          3 | 2026-12-01     | 
+ Chocolate Chip Cookie |          2 | 2026-11-01     | 
+ Hazelnut Wafer        |          1 | 2026-01-01     | 
+ Plain Cracker         |          1 | 2026-01-01     | 2026-12-31
+(4 rows)
+
+        recipe         | version_no |             allergens             
+-----------------------+------------+-----------------------------------
+ Butter Biscuit        |          1 | Egg, Gluten
+ Butter Biscuit        |          2 | Egg, Gluten, Milk
+ Butter Biscuit        |          3 | Egg, Gluten, Milk
+ Chocolate Chip Cookie |          1 | Egg, Gluten, Milk, Soy
+ Chocolate Chip Cookie |          2 | Egg, Gluten, Milk, Soy, Tree nuts
+ Hazelnut Wafer        |          1 | Gluten, Milk, Tree nuts
+ Plain Cracker         |          1 | Gluten
+ Plain Cracker         |          2 | Gluten, Milk
+(8 rows)
+
+   ingredient    |     recipe     | version_no 
+-----------------+----------------+------------
+ Vanilla extract | Butter Biscuit |          3
+(1 row)
+

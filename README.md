@@ -1,0 +1,115 @@
+# Recall in Four Hours
+
+A relational database for a biscuit factory that has to answer one question under pressure: **a supplier has recalled an ingredient lot, so which products, made on which days, from which lots, are affected?** The target is to answer it in four hours instead of four days.
+
+This repository holds the schema and queries for **Parts 1 and 2 of the six-part team project**: the supply side (suppliers, ingredients, lots, allergens) and the recipes side (formulas with dated versions and their ingredient quantities). Parts 3 to 6 are not written yet.
+
+- Engine: PostgreSQL
+- Schema: 8 tables, 3NF, every table in `sql/`
+- Verified: both scripts run clean on a fresh PostgreSQL 16.2 database, and the query output is saved in `outputs/`
+
+## What the system models
+
+The product story is flour, nuts and chocolate, so the data has to follow an allergen from the supplier's lot, through the ingredient, into a specific version of a recipe, and later (Part 3 onward) into the batch that was made.
+
+Two layers exist today:
+
+1. **Supply.** A `supplier` delivers an `ingredient_lot` of one `ingredient`, with the supplier's own lot code, received and expiry dates, quantity in kg and a status. An `ingredient` can carry several `allergen`s and an allergen applies to several ingredients, so that link is a real many-to-many (`ingredient_allergen`).
+2. **Recipes.** A `recipe` is a product formula (Butter Biscuit, Chocolate Chip Cookie). It is never edited in place: each change becomes a new `recipe_version` with the dates it was in force, and `recipe_version_ingredient` lists what that version contains and how much.
+
+## Schema at a glance
+
+| Table | Primary key | Foreign keys | Purpose |
+| --- | --- | --- | --- |
+| `supplier` | `supplier_id` | - | Who delivered the ingredient |
+| `ingredient` | `ingredient_id` | - | Ingredient master list, name is unique |
+| `allergen` | `allergen_id` | - | Allergen master list, name is unique |
+| `ingredient_allergen` | `(ingredient_id, allergen_id)` composite | `ingredient_id`, `allergen_id` | Which allergens an ingredient carries (M:N) |
+| `ingredient_lot` | `lot_id` | `ingredient_id`, `supplier_id` | One delivery of one ingredient, with dates, kg and status |
+| `recipe` | `recipe_id` | - | The product formula, name is unique |
+| `recipe_version` | `recipe_version_id` | `recipe_id` | One dated, immutable version of a formula |
+| `recipe_version_ingredient` | `recipe_version_ingredient_id` | `recipe_version_id`, `ingredient_id` | Ingredient and kg per 100 kg of dough inside one version |
+
+Sample data shipped with the scripts: 6 suppliers, 12 ingredients, 5 allergens, 7 ingredient-allergen links, 19 lots, 4 recipes, 8 recipe versions and 50 version-ingredient rows.
+
+## Diagrams
+
+Conceptual model (entities and relationships, Part 1 in blue, Part 2 in green):
+
+![Conceptual E-R diagram for Parts 1 and 2](diagrams/ER_conceptual_parts1-2.png)
+
+Logical model (relational, 3NF, with primary and foreign keys):
+
+![Logical model for Parts 1 and 2](diagrams/ER_logical_parts1-2.png)
+
+## How to run it
+
+Requires PostgreSQL with the `btree_gist` extension (it ships with the standard PostgreSQL packages; Part 2 creates it).
+
+```bash
+createdb recall
+psql -d recall -v ON_ERROR_STOP=1 -f sql/part1_supply_postgres_v2.sql
+psql -d recall -v ON_ERROR_STOP=1 -f sql/part2_recipes_postgres.sql
+```
+
+Order matters: Part 2 references `ingredient`, `allergen` and `ingredient_allergen` from Part 1. Each script starts with `DROP TABLE IF EXISTS ... CASCADE` for its own tables, so the pair can be re-run on the same database while the team is working on it.
+
+The captured output of exactly these commands on a fresh database is in `outputs/output_part1.txt` and `outputs/output_part2.txt`.
+
+## What the queries answer
+
+Part 1, `sql/part1_supply_postgres_v2.sql`:
+
+| Query | Question | Rows returned |
+| --- | --- | --- |
+| Q1 | Which lots are under quarantine? | 3 |
+| Q2 | How many lots has each supplier delivered (including suppliers with none)? | 6 |
+| Q3 | Which lots carry an allergen, and which allergens? | 13 |
+| Q4 | Which available lots expire within 30 days of a given date? | 1 |
+
+Q2 uses a `LEFT JOIN` so a supplier with no lots shows `0` instead of disappearing, which matters the first time a new supplier is added.
+
+Part 2, `sql/part2_recipes_postgres.sql`:
+
+| Query | Question | Rows returned |
+| --- | --- | --- |
+| Q1 | Which recipe versions use a given allergen, and through which ingredients? | 6 for `Milk` |
+| Q2 | What changed between consecutive versions of each recipe (added, removed, quantity changed)? | 10 |
+| Q3 | Which version of each recipe was in force on a given date? | 4 |
+| Q4 | What is the full allergen declaration of every recipe version? | 8 |
+| Q5 | Which ingredients are used by a recipe version but were never received as a lot? | 1 |
+
+Q2 and Q5 are the ones worth reading: Q2 diffs versions row by row with a `FULL OUTER JOIN`, so an ingredient that was swapped out (margarine to butter) is visible as one `REMOVED` and one `ADDED` line rather than being silently lost. Q5 crosses Part 2 back into Part 1 and finds the ingredient the sample data deliberately never delivered (`Vanilla extract`).
+
+## Team split
+
+| Part | Scope | Owner | Status |
+| --- | --- | --- | --- |
+| 1 | Supply: suppliers, ingredients, lots, allergens | Member 1 | Done, in `sql/part1_supply_postgres_v2.sql` |
+| 2 | Recipes: recipes, versions, version ingredients | Member 2 (Karim) | Done, in `sql/part2_recipes_postgres.sql` |
+| 3 | Production batches, keyed to `recipe_version_id` | Member 3 | Pending |
+| 4 | Not started | - | Pending |
+| 5 | Not started | - | Pending |
+| 6 | Quarantine and recall actions (`QuarantineAction`) | Member 6 | Pending |
+
+Parts 3 to 6 are not in this repository. Anything they need from Parts 1 and 2 is the two integration keys below.
+
+## Conventions
+
+- A primary key is named `<table>_id`. The team agreement documents one exception: `ingredient_lot` uses `lot_id`, because "lot" is what the factory calls it on the intake sheet and in the recall procedure.
+- A foreign key column carries the name of the primary key it points at, so joins are always `a.ingredient_id = b.ingredient_id`. No table invents its own column name for someone else's key.
+- Integration keys between parts:
+  - Part 2 joins Part 1 on `ingredient_id`.
+  - Part 3 joins Part 2 on `recipe_version_id`, not on `recipe_id`.
+  - Lot-level traceability in Parts 4 to 6 runs through `lot_id`.
+
+## Design decisions worth defending
+
+1. **A version is a row, never an edit.** `recipe_version` is append-only: a formula change creates a new row with its own `effective_from`, and the old row keeps the dates it was used. Overwriting a recipe would destroy the only record of what was in the product when a batch was made, which is exactly the record a recall needs.
+2. **Two versions of one recipe cannot be effective on the same day.** Enforced by an exclusion constraint on `recipe_version`, `EXCLUDE USING gist (recipe_id WITH =, daterange(effective_from, effective_to, '[]') WITH &&)`, which needs `btree_gist`. This is a constraint, not a convention: inserting an overlapping version is rejected by the database (checked, the insert fails). Without it, "which version was in force on this date" could return two answers.
+3. **`effective_to IS NULL` means still in force.** An open-ended version needs no end date guess, a `CHECK` keeps `effective_to >= effective_from`, and `UNIQUE (recipe_id, version_no)` keeps version numbering unambiguous.
+4. **An ingredient appears at most once per version.** `UNIQUE (recipe_version_id, ingredient_id)` plus `CHECK (quantity > 0)`. Quantity is kg per 100 kg of dough, so a formula scales to any batch size without recomputing stored numbers.
+5. **Allergens are never copied onto a recipe.** A version's allergen declaration is derived by joining `recipe_version_ingredient` to `ingredient_allergen`. Correct an allergen on an ingredient once and every recipe that uses it is corrected, which is the behaviour a recall needs and the reason `ingredient_allergen` is a table rather than a text column.
+6. **A lot is unique per supplier, not globally.** `UNIQUE (supplier_id, ingredient_id, supplier_lot_code)` allows two suppliers to use the same code. The sample data has `L-100` from two different suppliers on purpose, because that is what real intake sheets look like, and a global unique code would have rejected the second delivery.
+7. **Lot status is a closed vocabulary.** `CHECK (status IN ('available', 'quarantined', 'rejected', 'consumed'))`. This is the lot's current condition only; the history of who quarantined what, when and why belongs to Part 6, so the two parts do not compete for the same fact.
+8. **A production batch will pin `recipe_version_id`, not `recipe_id`.** A batch has to resolve to the exact formula that was in force on the day it was made. Storing the recipe and looking the version up by date later would give a different answer as soon as anyone backdates a version, so the version id is stored. Q3 exists to resolve that version at the moment the batch is recorded.
