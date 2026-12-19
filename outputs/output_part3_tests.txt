@@ -1,0 +1,96 @@
+===== A. Must FAIL: table constraints =====
+T1 rework of a batch into itself (CHECK)
+psql:sql/part3_tests.sql:10: ERROR:  new row for relation "rework" violates check constraint "rework_check"
+DETAIL:  Failing row contains (5, 1, 1, 5.00, 2026-12-10).
+T2 negative rework quantity (CHECK)
+psql:sql/part3_tests.sql:13: ERROR:  new row for relation "rework" violates check constraint "rework_quantity_check"
+DETAIL:  Failing row contains (6, 1, 5, -2.00, 2026-12-16).
+T3 same lot twice in one batch (UNIQUE)
+psql:sql/part3_tests.sql:16: ERROR:  duplicate key value violates unique constraint "batch_input_batch_id_lot_id_key"
+DETAIL:  Key (batch_id, lot_id)=(1, 2) already exists.
+T4 lot that does not exist (FOREIGN KEY)
+psql:sql/part3_tests.sql:19: ERROR:  insert or update on table "batch_input" violates foreign key constraint "batch_input_lot_id_fkey"
+DETAIL:  Key (lot_id)=(999) is not present in table "ingredient_lot".
+T5 recipe version that does not exist (FOREIGN KEY)
+psql:sql/part3_tests.sql:22: ERROR:  insert or update on table "production_batch" violates foreign key constraint "production_batch_recipe_version_id_fkey"
+DETAIL:  Key (recipe_version_id)=(999) is not present in table "recipe_version".
+T6 batch quantity of zero (CHECK)
+psql:sql/part3_tests.sql:25: ERROR:  new row for relation "production_batch" violates check constraint "production_batch_quantity_check"
+DETAIL:  Failing row contains (8, PB-X, 5, 2026-12-18, 0.00).
+===== B. Must FAIL: rework and quantity triggers =====
+T7 rework into an EARLIER batch (PB-006 -> PB-001)
+psql:sql/part3_tests.sql:30: ERROR:  rework: target batch 1 (2026-12-10) is earlier than source batch 6 (2026-12-17)
+CONTEXT:  PL/pgSQL function trg_rework_validate() line 22 at RAISE
+T8 rework_date after the target batch day (PB-001 -> PB-005 on 2026-12-20)
+psql:sql/part3_tests.sql:33: ERROR:  rework: rework_date 2026-12-20 must be between 2026-12-10 (source batch) and 2026-12-16 (target batch)
+CONTEXT:  PL/pgSQL function trg_rework_validate() line 27 at RAISE
+T9 rework date before the source batch day (PB-002 -> PB-005 on 2026-12-11)
+psql:sql/part3_tests.sql:36: ERROR:  rework: rework_date 2026-12-11 must be between 2026-12-12 (source batch) and 2026-12-16 (target batch)
+CONTEXT:  PL/pgSQL function trg_rework_validate() line 27 at RAISE
+T10 more rework out of PB-002 than it made (300 kg made, 5 already given, 300 more)
+psql:sql/part3_tests.sql:39: ERROR:  rework: source batch 2 made 300.00 kg but 305.00 kg would be reworked out of it
+CONTEXT:  PL/pgSQL function trg_rework_validate() line 53 at RAISE
+T11 lot used beyond the kg received (eggs lot 12: 80 kg received, all 80 used)
+psql:sql/part3_tests.sql:42: ERROR:  batch_input: lot 12 has 80.00 kg but 81.00 kg would be used in total
+CONTEXT:  PL/pgSQL function trg_batch_input_validate() line 29 at RAISE
+T12 circular rework X1 -> X2 -> X3 -> X1 (three same-day batches, rolled back)
+BEGIN
+INSERT 0 3
+INSERT 0 1
+INSERT 0 1
+psql:sql/part3_tests.sql:50: ERROR:  rework: batch 93 -> batch 91 would create a circular rework chain
+CONTEXT:  PL/pgSQL function trg_rework_validate() line 43 at RAISE
+ROLLBACK
+T13 lot not received yet on the production day (batch on 2026-11-01, flour lot 7 received 2026-12-05, rolled back)
+BEGIN
+INSERT 0 1
+psql:sql/part3_tests.sql:57: ERROR:  batch_input: lot 7 is valid from 2026-12-05 to 2027-06-05, batch is made on 2026-11-01
+CONTEXT:  PL/pgSQL function trg_batch_input_validate() line 19 at RAISE
+ROLLBACK
+===== C. Must SUCCEED (rolled back) =====
+T14 a valid rework is accepted, then the data check reports that PB-005 quantity is no longer balanced
+BEGIN
+INSERT 0 1
+                  problem                   |              detail               
+--------------------------------------------+-----------------------------------
+ batch quantity <> inputs + rework received | PB-005: quantity 112.50 vs 114.50
+(1 row)
+
+ROLLBACK
+T15 cycle guard of the recursive queries: force a loop X1 -> X2 -> X3 -> X1 (trigger switched off inside a rolled-back
+transaction) and walk it downstream from X1. The walk must stop and list X1, X2, X3 once each.
+BEGIN
+INSERT 0 3
+ALTER TABLE
+INSERT 0 3
+ batch_code | rework_hops 
+------------+-------------
+ X1         |           0
+ X2         |           1
+ X3         |           2
+(3 rows)
+
+ROLLBACK
+===== D. Reset script is safe while Part 4 exists (rolled back) =====
+T16 a table in Part 4 points at production_batch; part3_reset.sql must refuse to drop it
+BEGIN
+CREATE TABLE
+DROP VIEW
+DROP TABLE
+DROP TABLE
+psql:sql/part3_reset.sql:15: ERROR:  cannot drop table production_batch because other objects depend on it
+DETAIL:  constraint pack_demo_batch_id_fkey on table pack_demo depends on table production_batch
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+psql:sql/part3_reset.sql:16: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:sql/part3_reset.sql:17: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+===== Sample data is unchanged: data checks must return 0 rows =====
+ problem | detail 
+---------+--------
+(0 rows)
+
+ batches | batch_inputs | reworks 
+---------+--------------+---------
+       6 |           42 |       4
+(1 row)
+

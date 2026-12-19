@@ -1,0 +1,81 @@
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+INSERT 0 6
+INSERT 0 42
+INSERT 0 4
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     42
+(1 row)
+
+ setval 
+--------
+      4
+(1 row)
+
+CREATE VIEW
+ batch_id | batch_code | production_date | rework_received_kg | rework_given_kg 
+----------+------------+-----------------+--------------------+-----------------
+        1 | PB-001     | 2026-12-10      |                  0 |           20.50
+        2 | PB-002     | 2026-12-12      |                  0 |            5.00
+        3 | PB-003     | 2026-12-13      |                  0 |               0
+        4 | PB-004     | 2026-12-14      |                  0 |               0
+        5 | PB-005     | 2026-12-16      |              12.50 |            3.00
+        6 | PB-006     | 2026-12-17      |              16.00 |               0
+(6 rows)
+
+ receiving_batch | production_date | kg_received | rework_date 
+-----------------+-----------------+-------------+-------------
+ PB-005          | 2026-12-16      |       12.50 | 2026-12-16
+ PB-006          | 2026-12-17      |        8.00 | 2026-12-17
+(2 rows)
+
+ lot_id |   ingredient   | supplier_lot_code |   status    | rework_hops |          via_batches           
+--------+----------------+-------------------+-------------+-------------+--------------------------------
+      7 | Wheat flour    | NM-1201           | available   |           0 | PB-005, PB-006
+      8 | Butter         | DD-560            | available   |           0 | PB-005, PB-006
+     11 | Milk chocolate | SV-2015           | quarantined |           0 | PB-006
+     12 | Eggs           | GE-88             | available   |           0 | PB-001, PB-002, PB-005, PB-006
+     13 | Hazelnuts      | CN-81             | available   |           0 | PB-002, PB-005, PB-006
+     14 | Sugar          | NM-S-10           | available   |           0 | PB-002, PB-005, PB-006
+     15 | Salt           | L-100             | available   |           0 | PB-001, PB-002, PB-005, PB-006
+     16 | Baking powder  | L-100             | available   |           0 | PB-001, PB-002, PB-005, PB-006
+      2 | Wheat flour    | NM-1115           | quarantined |           1 | PB-001
+      3 | Butter         | DD-550            | available   |           1 | PB-001, PB-002
+      4 | Hazelnuts      | CN-77             | quarantined |           1 | PB-001
+      5 | Sugar          | NM-S-09           | available   |           1 | PB-001
+      6 | Wheat flour    | NM-1120           | available   |           1 | PB-002
+     10 | Milk chocolate | SV-2001           | available   |           1 | PB-001, PB-002, PB-005
+(14 rows)
+
+ batch_code | production_date |        recipe         | version_no | rework_hops |  reached   
+------------+-----------------+-----------------------+------------+-------------+------------
+ PB-001     | 2026-12-10      | Chocolate Chip Cookie |          2 |           0 | direct
+ PB-005     | 2026-12-16      | Chocolate Chip Cookie |          2 |           1 | via rework
+ PB-006     | 2026-12-17      | Chocolate Chip Cookie |          2 |           1 | via rework
+(3 rows)
+
+ problem | detail 
+---------+--------
+(0 rows)
+
+ batch_code |     recipe     | version_no | missing_ingredient  
+------------+----------------+------------+---------------------
+ PB-003     | Hazelnut Wafer |          1 | Skimmed milk powder
+(1 row)
+
