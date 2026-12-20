@@ -40,13 +40,13 @@ Sample data shipped with the scripts: 6 suppliers, 12 ingredients, 5 allergens, 
 
 Conceptual model (entities and relationships, Part 1 in blue, Part 2 in green, Part 3 in orange):
 
-![Conceptual E-R diagram for Parts 1 to 3](diagrams/ER_conceptual_parts1-2.png)
+![Conceptual E-R diagram for Parts 1 to 3](diagrams/ER_conceptual_parts1-3.png)
 
 Logical model (relational, 3NF, with primary and foreign keys):
 
-![Logical model for Parts 1 to 3](diagrams/ER_logical_parts1-2.png)
+![Logical model for Parts 1 to 3](diagrams/ER_logical_parts1-3.png)
 
-The editable sources for both diagrams are in the same folder: `diagrams/ER_conceptual_parts1-2.drawio` and `diagrams/ER_logical_parts1-2.drawio`. They carry the same entities, columns, keys and relationships as the two images above, and open for editing in [diagrams.net](https://app.diagrams.net) or the draw.io desktop app.
+The editable sources for both diagrams are in the same folder: `diagrams/ER_conceptual_parts1-3.drawio` and `diagrams/ER_logical_parts1-3.drawio`. They carry the same entities, columns, keys and relationships as the two images above, and open for editing in [diagrams.net](https://app.diagrams.net) or the draw.io desktop app.
 
 ## How to run it
 
