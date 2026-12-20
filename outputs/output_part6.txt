@@ -1,0 +1,122 @@
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+INSERT 0 7
+INSERT 0 3
+INSERT 0 9
+UPDATE 1
+ setval 
+--------
+      7
+(1 row)
+
+ setval 
+--------
+      3
+(1 row)
+
+ setval 
+--------
+      9
+(1 row)
+
+CREATE VIEW
+       distributor       |       shop       |       location        | shipments | pallets | affected_packs | affected_kg 
+-------------------------+------------------+-----------------------+-----------+---------+----------------+-------------
+ Nile Fresh Distribution | Seoudi Market    | Maadi, Cairo          |         1 |       2 |              3 |         0.8
+ Nile Fresh Distribution | Seoudi Market    | Zamalek, Cairo        |         2 |       3 |              8 |         2.2
+ Delta Foods Logistics   | Seoudi Market    | Zamalek, Cairo        |         1 |       1 |              1 |         0.2
+ Canal Trading Co        | Carrefour        | City Stars, Nasr City |         1 |       1 |              3 |         0.6
+ Canal Trading Co        | Abou Ahmed Kiosk | Zamalek, Cairo        |         1 |       1 |              2 |         0.4
+ (factory)               | (factory)        | not on a pallet       |         0 |       0 |              1 |         0.4
+ (factory)               | (factory)        | pallet in factory     |         0 |       1 |              2 |         0.4
+(7 rows)
+
+  sku_code   |      product_name      | batch_code | best_before_date | affected_packs | at_shops | still_in_factory 
+-------------+------------------------+------------+------------------+----------------+----------+------------------
+ BIS-CCC-200 | Choc Chip Cookie 200 g | PB-001     | 2027-08-08       |              3 |        3 |                0
+ BIS-CCC-200 | Choc Chip Cookie 200 g | PB-005     | 2027-08-14       |              2 |        2 |                0
+ BIS-CCC-200 | Choc Chip Cookie 200 g | PB-006     | 2027-08-15       |             10 |        8 |                2
+ BIS-CCC-400 | Choc Chip Cookie 400 g | PB-001     | 2027-08-08       |              3 |        3 |                0
+ BIS-CCC-400 | Choc Chip Cookie 400 g | PB-005     | 2027-08-14       |              2 |        1 |                1
+(5 rows)
+
+ recall_code | lot_id |   ingredient   | supplier_lot_code |      opened_at      |      deadline       | state  | targets | packs_at_shops | notices | notices_in_time 
+-------------+--------+----------------+-------------------+---------------------+---------------------+--------+---------+----------------+---------+-----------------
+ RC-2026-001 |     18 | Cocoa powder   | SV-C-5            | 2026-12-15 11:00:00 | 2026-12-15 15:00:00 | closed |       0 |              0 |       0 |               0
+ RC-2026-002 |      2 | Wheat flour    | NM-1115           | 2026-12-19 09:00:00 | 2026-12-19 13:00:00 | open   |       5 |             17 |       4 |               3
+ RC-2026-003 |     11 | Milk chocolate | SV-2015           | 2026-12-20 10:00:00 | 2026-12-20 14:00:00 | open   |       5 |              8 |       5 |               5
+(3 rows)
+
+ recall_code |      distributor      |     shop      |    location    | affected_packs | hours_open_at_report 
+-------------+-----------------------+---------------+----------------+----------------+----------------------
+ RC-2026-002 | Delta Foods Logistics | Seoudi Market | Zamalek, Cairo |              1 |                 33.0
+(1 row)
+
+ recall_code |       distributor       |       shop       |       location        | channel |     notified_at     | minutes_after_opening | within_4h |   acknowledged_at   | packs_returned 
+-------------+-------------------------+------------------+-----------------------+---------+---------------------+-----------------------+-----------+---------------------+----------------
+ RC-2026-002 | Nile Fresh Distribution | Seoudi Market    | Zamalek, Cairo        | phone   | 2026-12-19 10:15:00 |                    75 | yes       | 2026-12-19 11:00:00 |              8
+ RC-2026-002 | Nile Fresh Distribution | Seoudi Market    | Maadi, Cairo          | phone   | 2026-12-19 10:20:00 |                    80 | yes       | 2026-12-19 12:30:00 |              3
+ RC-2026-002 | Canal Trading Co        | Carrefour        | City Stars, Nasr City | email   | 2026-12-19 11:40:00 |                   160 | yes       |                     |               
+ RC-2026-002 | Canal Trading Co        | Abou Ahmed Kiosk | Zamalek, Cairo        | sms     | 2026-12-19 14:05:00 |                   305 | LATE      | 2026-12-19 15:00:00 |              2
+ RC-2026-003 | Nile Fresh Distribution | Seoudi Market    | Maadi, Cairo          | phone   | 2026-12-20 10:30:00 |                    30 | yes       | 2026-12-20 10:45:00 |               
+ RC-2026-003 | Nile Fresh Distribution | Seoudi Market    | Zamalek, Cairo        | phone   | 2026-12-20 10:35:00 |                    35 | yes       |                     |               
+ RC-2026-003 | Canal Trading Co        | Carrefour        | City Stars, Nasr City | visit   | 2026-12-20 11:00:00 |                    60 | yes       | 2026-12-20 11:00:00 |              3
+ RC-2026-003 | Canal Trading Co        | Abou Ahmed Kiosk | Zamalek, Cairo        | email   | 2026-12-20 11:10:00 |                    70 | yes       |                     |               
+ RC-2026-003 | Delta Foods Logistics   | Seoudi Market    | Zamalek, Cairo        | phone   | 2026-12-20 12:45:00 |                   165 | yes       | 2026-12-20 13:10:00 |              1
+(9 rows)
+
+ batch_code | production_date | lot_id | ingredient | kg_used | quarantine_action_id | started_on |                     reason                      
+------------+-----------------+--------+------------+---------+----------------------+------------+-------------------------------------------------
+ PB-001     | 2026-12-10      |      4 | Hazelnuts  |   25.00 |                    3 | 2026-11-26 | Aflatoxin test result pending from external lab
+ PB-003     | 2026-12-13      |      4 | Hazelnuts  |   20.00 |                    3 | 2026-11-26 | Aflatoxin test result pending from external lab
+(2 rows)
+
+ lot_id |     ingredient      |        supplier        | supplier_lot_code | started_on | released_on | outcome  | days_held |                         reason                          
+--------+---------------------+------------------------+-------------------+------------+-------------+----------+-----------+---------------------------------------------------------
+      2 | Wheat flour         | Nile Mills             | NM-1115           | 2026-11-15 | 2026-11-16  | released |         1 | Intake moisture reading above 14.5 %
+      2 | Wheat flour         | Nile Mills             | NM-1115           | 2026-12-19 |             | open     |         1 | Nile Mills notice: metal fragments found in mill line 3
+      4 | Hazelnuts           | Cairo Nuts Co          | CN-77             | 2026-11-26 |             | open     |        24 | Aflatoxin test result pending from external lab
+     11 | Milk chocolate      | Sweet Valley Chocolate | SV-2015           | 2026-12-20 |             | open     |         0 | Customer complaint: undeclared peanut traces
+     13 | Hazelnuts           | Cairo Nuts Co          | CN-81             | 2026-12-08 | 2026-12-09  | released |         1 | Two torn bags on delivery
+     17 | Skimmed milk powder | Delta Dairy            | DD-SMP-3          | 2026-11-12 | 2026-11-14  | rejected |         2 | Intake sample positive for Salmonella
+     18 | Cocoa powder        | Sweet Valley Chocolate | SV-C-5            | 2026-12-15 | 2026-12-16  | released |         1 | Supplier warned of a possible mislabelled pallet
+(7 rows)
+
+ lot_id | ingredient | started_on | packed_batches_reached | shops_reached | packs_at_shops 
+--------+------------+------------+------------------------+---------------+----------------
+      4 | Hazelnuts  | 2026-11-26 |                      3 |             4 |             17
+(1 row)
+
+ recall_code |      opened_at      |  pallet_code  | shipment_id | shipment_date |      distributor      |     shop      |    location    
+-------------+---------------------+---------------+-------------+---------------+-----------------------+---------------+----------------
+ RC-2026-002 | 2026-12-19 09:00:00 | PAL-2026-0013 |           5 | 2026-12-20    | Delta Foods Logistics | Seoudi Market | Zamalek, Cairo
+(1 row)
+
+ lot_id |   ingredient   | supplier_lot_code |   status    | rework_steps | quarantined_since 
+--------+----------------+-------------------+-------------+--------------+-------------------
+     11 | Milk chocolate | SV-2015           | quarantined |            0 | 2026-12-20
+      2 | Wheat flour    | NM-1115           | quarantined |            1 | 2026-12-19
+      4 | Hazelnuts      | CN-77             | quarantined |            1 | 2026-11-26
+(3 rows)
+
+ pack_id | batch_id | pallet_id | shipment_id | distributor_id | shop_id | where_now 
+---------+----------+-----------+-------------+----------------+---------+-----------
+(0 rows)
+

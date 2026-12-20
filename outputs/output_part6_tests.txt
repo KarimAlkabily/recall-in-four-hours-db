@@ -1,0 +1,204 @@
+===== A. Must FAIL: table constraints =====
+T1 a quarantine released before it started (CHECK released_on >= started_on)
+psql:sql/part6_tests.sql:12: ERROR:  new row for relation "quarantine_action" violates check constraint "quarantine_action_check"
+DETAIL:  Failing row contains (8, 7, 2026-12-10, 2026-12-09, released, test, test, null).
+T2 a quarantine marked open that has a release date (CHECK open = no release date)
+psql:sql/part6_tests.sql:16: ERROR:  new row for relation "quarantine_action" violates check constraint "quarantine_action_check1"
+DETAIL:  Failing row contains (9, 7, 2026-12-10, 2026-12-11, open, test, test, null).
+T3 a quarantine with an outcome outside the list (CHECK)
+psql:sql/part6_tests.sql:20: ERROR:  new row for relation "quarantine_action" violates check constraint "quarantine_action_outcome_check"
+DETAIL:  Failing row contains (10, 7, 2026-12-10, 2026-12-11, destroyed, test, test, null).
+T4 a second open quarantine on lot 2 (partial UNIQUE index: one open quarantine per lot)
+psql:sql/part6_tests.sql:24: ERROR:  duplicate key value violates unique constraint "uq_quarantine_one_open_per_lot"
+DETAIL:  Key (lot_id)=(2) already exists.
+T5 a quarantine on a lot that does not exist (FOREIGN KEY)
+psql:sql/part6_tests.sql:28: ERROR:  insert or update on table "quarantine_action" violates foreign key constraint "quarantine_action_lot_id_fkey"
+DETAIL:  Key (lot_id)=(999) is not present in table "ingredient_lot".
+T6 a recall from a customer complaint that names no pack (CHECK complaint = pack given)
+psql:sql/part6_tests.sql:32: ERROR:  new row for relation "recall_action" violates check constraint "recall_action_check"
+DETAIL:  Failing row contains (4, RC-TEST-1, 7, customer_complaint, null, 2026-12-20 12:00:00, null, test, test, null).
+T7 a recall from a supplier notice that names a complaint pack (CHECK, the other direction)
+psql:sql/part6_tests.sql:36: ERROR:  new row for relation "recall_action" violates check constraint "recall_action_check"
+DETAIL:  Failing row contains (5, RC-TEST-2, 7, supplier_notice, 23, 2026-12-20 12:00:00, null, test, test, null).
+T8 a recall code that already exists (UNIQUE)
+psql:sql/part6_tests.sql:40: ERROR:  duplicate key value violates unique constraint "recall_action_recall_code_key"
+DETAIL:  Key (recall_code)=(RC-2026-002) already exists.
+T9 a recall closed before it was opened (CHECK closed_at >= opened_at)
+psql:sql/part6_tests.sql:44: ERROR:  new row for relation "recall_action" violates check constraint "recall_action_check1"
+DETAIL:  Failing row contains (7, RC-TEST-3, 7, internal_test, null, 2026-12-20 12:00:00, 2026-12-20 11:00:00, test, test, null).
+T10 a second notice to the same distributor about the same shop in one recall (UNIQUE)
+psql:sql/part6_tests.sql:48: ERROR:  duplicate key value violates unique constraint "recall_notice_recall_action_id_distributor_id_shop_id_key"
+DETAIL:  Key (recall_action_id, distributor_id, shop_id)=(2, 1, 2) already exists.
+T11 a notice acknowledged before it was sent (CHECK)
+psql:sql/part6_tests.sql:52: ERROR:  new row for relation "recall_notice" violates check constraint "recall_notice_check"
+DETAIL:  Failing row contains (11, 2, 2, 2, 2026-12-19 16:00:00, phone, 2026-12-19 15:00:00, null).
+T12 a notice sent through a channel outside the list (CHECK)
+psql:sql/part6_tests.sql:56: ERROR:  new row for relation "recall_notice" violates check constraint "recall_notice_channel_check"
+DETAIL:  Failing row contains (12, 2, 2, 2, 2026-12-19 16:00:00, fax, null, null).
+T13 a negative number of packs returned (CHECK)
+psql:sql/part6_tests.sql:60: ERROR:  new row for relation "recall_notice" violates check constraint "recall_notice_packs_returned_check"
+DETAIL:  Failing row contains (13, 2, 2, 2, 2026-12-19 16:00:00, phone, null, -1).
+===== B. Must FAIL: the triggers =====
+T14 deleting a quarantine (trigger quarantine_action_validate: history is never deleted)
+psql:sql/part6_tests.sql:65: ERROR:  quarantine_action 3: a quarantine is history and cannot be deleted; close it instead
+CONTEXT:  PL/pgSQL function trg_quarantine_action_validate() line 4 at RAISE
+T15 moving an open quarantine to another lot (trigger: only the closing columns may change)
+psql:sql/part6_tests.sql:68: ERROR:  quarantine_action 3: only released_on, outcome and notes can change
+CONTEXT:  PL/pgSQL function trg_quarantine_action_validate() line 15 at RAISE
+T16 changing a quarantine that is already closed (trigger: a closed quarantine is frozen)
+psql:sql/part6_tests.sql:71: ERROR:  quarantine_action 1: closed on 2026-11-16 and cannot be changed; open a new quarantine instead
+CONTEXT:  PL/pgSQL function trg_quarantine_action_validate() line 8 at RAISE
+T17 deleting a recall (trigger recall_action_validate)
+psql:sql/part6_tests.sql:74: ERROR:  recall_action RC-2026-002: a recall is history and cannot be deleted
+CONTEXT:  PL/pgSQL function trg_recall_action_validate() line 6 at RAISE
+T18 closing RC-2026-002 while distributor 2 / shop 2 has not been told (trigger)
+psql:sql/part6_tests.sql:77: ERROR:  recall_action RC-2026-002: cannot be closed, not yet notified: distributor 2 / shop 2
+CONTEXT:  PL/pgSQL function trg_recall_action_validate() line 30 at RAISE
+T19 changing a recall that is already closed (trigger: RC-2026-001 is frozen)
+psql:sql/part6_tests.sql:80: ERROR:  recall_action RC-2026-001: closed at 2026-12-15 13:30:00 and cannot be changed
+CONTEXT:  PL/pgSQL function trg_recall_action_validate() line 9 at RAISE
+T20 putting lot 4 into PB-005 (made 2026-12-16), lot 4 is in quarantine since 2026-11-26
+(trigger batch_input_validate_quarantine on the Part 3 table batch_input)
+psql:sql/part6_tests.sql:84: ERROR:  batch_input: lot 4 was under quarantine on 2026-12-16 (quarantine 3 since 2026-11-26) and cannot go into batch 5
+CONTEXT:  PL/pgSQL function trg_batch_input_quarantine_guard() line 23 at RAISE
+T21 putting lot 17 into PB-005 (made 2026-12-16), lot 17 was rejected on 2026-11-14
+(same trigger: a rejected lot stays blocked after its quarantine is closed)
+psql:sql/part6_tests.sql:88: ERROR:  batch_input: lot 17 was rejected on 2026-11-14 (quarantine 2) and cannot go into batch 5 made on 2026-12-16
+CONTEXT:  PL/pgSQL function trg_batch_input_quarantine_guard() line 20 at RAISE
+T22 shipping pallet 12, which holds packs under open recall RC-2026-002
+(trigger shipment_pallet_validate_recall on the Part 5 table shipment_pallet)
+psql:sql/part6_tests.sql:92: ERROR:  shipment_pallet: pallet 12 holds packs under open recall RC-2026-002 and cannot be shipped
+CONTEXT:  PL/pgSQL function trg_shipment_pallet_recall_guard() line 30 at RAISE
+===== C. Must be ACCEPTED (rolled back) =====
+T23 the lot status follows the quarantine history: open -> quarantined, released -> available,
+a new quarantine closed as rejected -> rejected (lot 7 starts as available)
+BEGIN
+INSERT 0 1
+ lot_id | after_open  
+--------+-------------
+      7 | quarantined
+(1 row)
+
+UPDATE 1
+ lot_id | after_release 
+--------+---------------
+      7 | available
+(1 row)
+
+INSERT 0 1
+UPDATE 1
+ lot_id | after_reject 
+--------+--------------
+      7 | rejected
+(1 row)
+
+ROLLBACK
+T24 a consumed lot can be quarantined and released, and stays consumed: the history is kept,
+the status is not turned into available (lot 9 is consumed)
+BEGIN
+INSERT 0 1
+UPDATE 1
+ lot_id | after_release 
+--------+---------------
+      9 | consumed
+(1 row)
+
+ problems 
+----------
+        0
+(1 row)
+
+ROLLBACK
+T25 a lot whose quarantine was RELEASED before the batch day can be used: lot 13 (held
+2026-12-08 to 2026-12-09) into PB-004 (made 2026-12-14)
+BEGIN
+INSERT 0 1
+ batch_id | lot_id | quantity 
+----------+--------+----------
+        4 |     13 |     1.00
+(1 row)
+
+ROLLBACK
+T26 the missing notice is sent, then RC-2026-002 can be closed; once it is closed, pallet 12
+is no longer blocked by the shipping guard
+BEGIN
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+ recall_code |      closed_at      
+-------------+---------------------
+ RC-2026-001 | 2026-12-15 13:30:00
+ RC-2026-002 | 2026-12-20 17:00:00
+ RC-2026-003 | 2026-12-20 17:30:00
+(3 rows)
+
+INSERT 0 1
+ pallet_id | shipment_id | shop_id 
+-----------+-------------+---------
+        12 |           5 |       1
+(1 row)
+
+ROLLBACK
+T27 an UPDATE of a shipped, affected pallet that moves nothing is allowed (the guard is on
+moves, the same as the Part 5 trigger)
+UPDATE 1
+T28 rows a CHECK cannot see are accepted and reported by v_part6_data_checks:
+a quarantine dated before its lot arrived, a precautionary notice to a shop the lot never
+reached, and more packs returned than were delivered
+BEGIN
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+                         problem                         |                detail                
+---------------------------------------------------------+--------------------------------------
+ more packs returned than were delivered                 | RC-2026-002 / notice 2
+ notice for a distributor and shop the lot never reached | RC-2026-002 / distributor 4 / shop 1
+ quarantine started before the lot was received          | quarantine 16 / lot 14
+(3 rows)
+
+ROLLBACK
+===== D. The recall queries =====
+T29 four-hour report for lot 2: 20 affected packs, 17 at 4 shops through 5 distributor/shop
+pairs, 3 still in the factory (2 on pallet 12, 1 on no pallet)
+ affected_packs | at_shops | shops | pairs | on_factory_pallet | on_no_pallet 
+----------------+----------+-------+-------+-------------------+--------------
+             20 |       17 |     4 |     5 |                 2 |            1
+(1 row)
+
+T30 the same report agrees with Part 5 Q1 shop by shop (no rows = no disagreement)
+ shop_id | count 
+---------+-------
+(0 rows)
+
+T31 a lot that was never used (lot 1) and one never packed (lot 18) give an empty report
+ lot_1_packs | lot_18_packs 
+-------------+--------------
+           0 |            0
+(1 row)
+
+===== E. Reset script is safe while a later table points at Part 6 (rolled back) =====
+T32 a table points at recall_action; part6_reset.sql must refuse to drop it and change nothing
+BEGIN
+CREATE TABLE
+DROP VIEW
+DO
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+psql:sql/part6_reset.sql:41: ERROR:  cannot drop desired object(s) because other objects depend on them
+DETAIL:  constraint recall_cost_recall_action_id_fkey on table recall_cost depends on table recall_action
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+psql:sql/part6_reset.sql:42: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+===== Sample data is unchanged: data checks must return 0 rows =====
+ problem | detail 
+---------+--------
+(0 rows)
+
+ quarantine_actions | recall_actions | recall_notices |                                            lot_statuses                                            
+--------------------+----------------+----------------+----------------------------------------------------------------------------------------------------
+                  7 |              3 |              9 | 2=quarantined, 4=quarantined, 7=available, 11=quarantined, 13=available, 17=rejected, 18=available
+(1 row)
+

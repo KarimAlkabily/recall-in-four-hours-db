@@ -1,0 +1,600 @@
+===== Part 1: Supply =====
+psql:sql/part1_supply_postgres_v2.sql:8: NOTICE:  table "ingredient_allergen" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:9: NOTICE:  table "ingredient_lot" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:10: NOTICE:  table "allergen" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:11: NOTICE:  table "ingredient" does not exist, skipping
+DROP TABLE
+psql:sql/part1_supply_postgres_v2.sql:12: NOTICE:  table "supplier" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 6
+INSERT 0 12
+INSERT 0 5
+INSERT 0 7
+INSERT 0 19
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     12
+(1 row)
+
+ setval 
+--------
+      5
+(1 row)
+
+ setval 
+--------
+     19
+(1 row)
+
+ lot_id |   ingredient   |        supplier        | supplier_lot_code | received_date | expiry_date | quantity 
+--------+----------------+------------------------+-------------------+---------------+-------------+----------
+      2 | Wheat flour    | Nile Mills             | NM-1115           | 2026-11-15    | 2027-05-15  |   800.00
+      4 | Hazelnuts      | Cairo Nuts Co          | CN-77             | 2026-11-25    | 2027-08-25  |    50.00
+     11 | Milk chocolate | Sweet Valley Chocolate | SV-2015           | 2026-12-03    | 2027-10-03  |   250.00
+(3 rows)
+
+ supplier_id |        supplier        | lot_count 
+-------------+------------------------+-----------
+           1 | Nile Mills             |         7
+           2 | Delta Dairy            |         5
+           3 | Cairo Nuts Co          |         3
+           5 | Sweet Valley Chocolate |         3
+           6 | Giza Egg Farms         |         1
+           4 | New Supplier Ltd       |         0
+(6 rows)
+
+ lot_id |     ingredient      | supplier_lot_code |   status    | allergens 
+--------+---------------------+-------------------+-------------+-----------
+      1 | Wheat flour         | NM-1101           | available   | Gluten
+      2 | Wheat flour         | NM-1115           | quarantined | Gluten
+      3 | Butter              | DD-550            | available   | Milk
+      4 | Hazelnuts           | CN-77             | quarantined | Tree nuts
+      6 | Wheat flour         | NM-1120           | available   | Gluten
+      7 | Wheat flour         | NM-1201           | available   | Gluten
+      8 | Butter              | DD-560            | available   | Milk
+      9 | Butter              | DD-541            | consumed    | Milk
+     10 | Milk chocolate      | SV-2001           | available   | Milk, Soy
+     11 | Milk chocolate      | SV-2015           | quarantined | Milk, Soy
+     12 | Eggs                | GE-88             | available   | Egg
+     13 | Hazelnuts           | CN-81             | available   | Tree nuts
+     17 | Skimmed milk powder | DD-SMP-3          | rejected    | Milk
+(13 rows)
+
+ lot_id | ingredient | supplier_lot_code | expiry_date | days_left 
+--------+------------+-------------------+-------------+-----------
+     12 | Eggs       | GE-88             | 2027-01-10  |        24
+(1 row)
+
+===== Part 2: Recipes =====
+psql:sql/part2_recipes_postgres.sql:6: NOTICE:  table "recipe_version_ingredient" does not exist, skipping
+DROP TABLE
+psql:sql/part2_recipes_postgres.sql:7: NOTICE:  table "recipe_version" does not exist, skipping
+DROP TABLE
+psql:sql/part2_recipes_postgres.sql:8: NOTICE:  table "recipe" does not exist, skipping
+DROP TABLE
+CREATE EXTENSION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+INSERT 0 4
+INSERT 0 8
+INSERT 0 50
+ setval 
+--------
+      4
+(1 row)
+
+ setval 
+--------
+      8
+(1 row)
+
+ setval 
+--------
+     50
+(1 row)
+
+        recipe         | version_no | effective_from | effective_to | ingredients_with_allergen 
+-----------------------+------------+----------------+--------------+---------------------------
+ Butter Biscuit        |          2 | 2026-07-01     | 2026-11-30   | Butter
+ Butter Biscuit        |          3 | 2026-12-01     |              | Butter
+ Chocolate Chip Cookie |          1 | 2026-03-01     | 2026-10-31   | Butter, Milk chocolate
+ Chocolate Chip Cookie |          2 | 2026-11-01     |              | Butter, Milk chocolate
+ Hazelnut Wafer        |          1 | 2026-01-01     |              | Skimmed milk powder
+ Plain Cracker         |          2 | 2027-01-01     |              | Skimmed milk powder
+(6 rows)
+
+        recipe         | from_version | to_version |     ingredient      | old_qty | new_qty | change  
+-----------------------+--------------+------------+---------------------+---------+---------+---------
+ Butter Biscuit        |            1 |          2 | Butter              |         |   20.00 | ADDED
+ Butter Biscuit        |            1 |          2 | Vegetable margarine |   20.00 |         | REMOVED
+ Butter Biscuit        |            2 |          3 | Vanilla extract     |         |    2.00 | ADDED
+ Butter Biscuit        |            2 |          3 | Butter              |   20.00 |   18.00 | CHANGED
+ Butter Biscuit        |            2 |          3 | Sugar               |   20.00 |   18.00 | CHANGED
+ Butter Biscuit        |            2 |          3 | Wheat flour         |   50.00 |   52.00 | CHANGED
+ Chocolate Chip Cookie |            1 |          2 | Hazelnuts           |         |    5.00 | ADDED
+ Chocolate Chip Cookie |            1 |          2 | Sugar               |   15.00 |   10.00 | CHANGED
+ Plain Cracker         |            1 |          2 | Skimmed milk powder |         |    3.00 | ADDED
+ Plain Cracker         |            1 |          2 | Wheat flour         |   75.00 |   72.00 | CHANGED
+(10 rows)
+
+        recipe         | version_no | effective_from | effective_to 
+-----------------------+------------+----------------+--------------
+ Butter Biscuit        |          3 | 2026-12-01     | 
+ Chocolate Chip Cookie |          2 | 2026-11-01     | 
+ Hazelnut Wafer        |          1 | 2026-01-01     | 
+ Plain Cracker         |          1 | 2026-01-01     | 2026-12-31
+(4 rows)
+
+        recipe         | version_no |             allergens             
+-----------------------+------------+-----------------------------------
+ Butter Biscuit        |          1 | Egg, Gluten
+ Butter Biscuit        |          2 | Egg, Gluten, Milk
+ Butter Biscuit        |          3 | Egg, Gluten, Milk
+ Chocolate Chip Cookie |          1 | Egg, Gluten, Milk, Soy
+ Chocolate Chip Cookie |          2 | Egg, Gluten, Milk, Soy, Tree nuts
+ Hazelnut Wafer        |          1 | Gluten, Milk, Tree nuts
+ Plain Cracker         |          1 | Gluten
+ Plain Cracker         |          2 | Gluten, Milk
+(8 rows)
+
+   ingredient    |     recipe     | version_no 
+-----------------+----------------+------------
+ Vanilla extract | Butter Biscuit |          3
+(1 row)
+
+===== Part 3: Production & Rework =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+INSERT 0 6
+INSERT 0 42
+INSERT 0 4
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     42
+(1 row)
+
+ setval 
+--------
+      4
+(1 row)
+
+CREATE VIEW
+ batch_id | batch_code | production_date | rework_received_kg | rework_given_kg 
+----------+------------+-----------------+--------------------+-----------------
+        1 | PB-001     | 2026-12-10      |                  0 |           20.50
+        2 | PB-002     | 2026-12-12      |                  0 |            5.00
+        3 | PB-003     | 2026-12-13      |                  0 |               0
+        4 | PB-004     | 2026-12-14      |                  0 |               0
+        5 | PB-005     | 2026-12-16      |              12.50 |            3.00
+        6 | PB-006     | 2026-12-17      |              16.00 |               0
+(6 rows)
+
+ receiving_batch | production_date | kg_received | rework_date 
+-----------------+-----------------+-------------+-------------
+ PB-005          | 2026-12-16      |       12.50 | 2026-12-16
+ PB-006          | 2026-12-17      |        8.00 | 2026-12-17
+(2 rows)
+
+ lot_id |   ingredient   | supplier_lot_code |   status    | rework_hops |          via_batches           
+--------+----------------+-------------------+-------------+-------------+--------------------------------
+      7 | Wheat flour    | NM-1201           | available   |           0 | PB-005, PB-006
+      8 | Butter         | DD-560            | available   |           0 | PB-005, PB-006
+     11 | Milk chocolate | SV-2015           | quarantined |           0 | PB-006
+     12 | Eggs           | GE-88             | available   |           0 | PB-001, PB-002, PB-005, PB-006
+     13 | Hazelnuts      | CN-81             | available   |           0 | PB-002, PB-005, PB-006
+     14 | Sugar          | NM-S-10           | available   |           0 | PB-002, PB-005, PB-006
+     15 | Salt           | L-100             | available   |           0 | PB-001, PB-002, PB-005, PB-006
+     16 | Baking powder  | L-100             | available   |           0 | PB-001, PB-002, PB-005, PB-006
+      2 | Wheat flour    | NM-1115           | quarantined |           1 | PB-001
+      3 | Butter         | DD-550            | available   |           1 | PB-001, PB-002
+      4 | Hazelnuts      | CN-77             | quarantined |           1 | PB-001
+      5 | Sugar          | NM-S-09           | available   |           1 | PB-001
+      6 | Wheat flour    | NM-1120           | available   |           1 | PB-002
+     10 | Milk chocolate | SV-2001           | available   |           1 | PB-001, PB-002, PB-005
+(14 rows)
+
+ batch_code | production_date |        recipe         | version_no | rework_hops |  reached   
+------------+-----------------+-----------------------+------------+-------------+------------
+ PB-001     | 2026-12-10      | Chocolate Chip Cookie |          2 |           0 | direct
+ PB-005     | 2026-12-16      | Chocolate Chip Cookie |          2 |           1 | via rework
+ PB-006     | 2026-12-17      | Chocolate Chip Cookie |          2 |           1 | via rework
+(3 rows)
+
+ problem | detail 
+---------+--------
+(0 rows)
+
+ batch_code |     recipe     | version_no | missing_ingredient  
+------------+----------------+------------+---------------------
+ PB-003     | Hazelnut Wafer |          1 | Skimmed milk powder
+(1 row)
+
+===== Part 4: Packs, Pallets & Tracing =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 6
+INSERT 0 32
+INSERT 0 15
+INSERT 0 31
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     32
+(1 row)
+
+ setval 
+--------
+     15
+(1 row)
+
+ setval 
+--------
+     31
+(1 row)
+
+CREATE VIEW
+  pallet_code  | affected_packs | packs_on_pallet 
+---------------+----------------+-----------------
+ PAL-2026-0001 |              2 |               2
+ PAL-2026-0002 |              2 |               2
+ PAL-2026-0003 |              3 |               3
+ PAL-2026-0008 |              3 |               3
+ PAL-2026-0009 |              1 |               1
+ PAL-2026-0010 |              3 |               3
+ PAL-2026-0011 |              2 |               2
+ PAL-2026-0012 |              2 |               2
+ PAL-2026-0013 |              1 |               1
+(9 rows)
+
+ pallet_code 
+-------------
+(0 rows)
+
+ pack_code | batch_code |  sku_code   
+-----------+------------+-------------
+ PK-000020 | PB-005     | BIS-CCC-400
+(1 row)
+
+  sku_code   |      product_name      | affected_packs | of_which_on_pallets 
+-------------+------------------------+----------------+---------------------
+ BIS-CCC-200 | Choc Chip Cookie 200 g |             12 |                  12
+ BIS-CCC-400 | Choc Chip Cookie 400 g |              2 |                   1
+ BIS-CRK-250 | Plain Cracker 250 g    |              4 |                   4
+ BIS-CRK-500 | Plain Cracker 500 g    |              2 |                   2
+(4 rows)
+
+ lot_id |   ingredient   | supplier_lot_code |   status    | rework_steps |          via_batches           
+--------+----------------+-------------------+-------------+--------------+--------------------------------
+      7 | Wheat flour    | NM-1201           | available   |            0 | PB-005, PB-006
+      8 | Butter         | DD-560            | available   |            0 | PB-005, PB-006
+     11 | Milk chocolate | SV-2015           | quarantined |            0 | PB-006
+     12 | Eggs           | GE-88             | available   |            0 | PB-001, PB-002, PB-005, PB-006
+     13 | Hazelnuts      | CN-81             | available   |            0 | PB-002, PB-005, PB-006
+     14 | Sugar          | NM-S-10           | available   |            0 | PB-002, PB-005, PB-006
+     15 | Salt           | L-100             | available   |            0 | PB-001, PB-002, PB-005, PB-006
+     16 | Baking powder  | L-100             | available   |            0 | PB-001, PB-002, PB-005, PB-006
+      2 | Wheat flour    | NM-1115           | quarantined |            1 | PB-001
+      3 | Butter         | DD-550            | available   |            1 | PB-001, PB-002
+      4 | Hazelnuts      | CN-77             | quarantined |            1 | PB-001
+      5 | Sugar          | NM-S-09           | available   |            1 | PB-001
+      6 | Wheat flour    | NM-1120           | available   |            1 | PB-002
+     10 | Milk chocolate | SV-2001           | available   |            1 | PB-001, PB-002, PB-005
+(14 rows)
+
+ lot_id |     ingredient      | supplier_lot_code | kg_in_batch 
+--------+---------------------+-------------------+-------------
+      7 | Wheat flour         | NM-1201           |      225.00
+     15 | Salt                | L-100             |        6.00
+     16 | Baking powder       | L-100             |        9.00
+     19 | Vegetable margarine | DD-MG-1           |       60.00
+(4 rows)
+
+ pack_code |  sku_code   | batch_code | packed_date | best_before_date |  pallet_code  
+-----------+-------------+------------+-------------+------------------+---------------
+ PK-000020 | BIS-CCC-400 | PB-005     | 2026-12-17  | 2027-08-14       | 
+ PK-000023 | BIS-CCC-200 | PB-006     | 2026-12-18  | 2027-08-15       | PAL-2026-0010
+(2 rows)
+
+  pallet_code  | packs | batches | skus 
+---------------+-------+---------+------
+ PAL-2026-0002 |     2 |       2 |    1
+ PAL-2026-0007 |     4 |       1 |    2
+ PAL-2026-0008 |     3 |       2 |    1
+(3 rows)
+
+ batch_code |  sku_code   | packs 
+------------+-------------+-------
+ PB-001     | BIS-CCC-200 |     3
+ PB-001     | BIS-CCC-400 |     3
+ PB-002     | BIS-CCC-200 |     6
+ PB-003     |             |     0
+ PB-004     | BIS-CRK-250 |     4
+ PB-004     | BIS-CRK-500 |     2
+ PB-005     | BIS-CCC-200 |     2
+ PB-005     | BIS-CCC-400 |     2
+ PB-006     | BIS-CCC-200 |    10
+(9 rows)
+
+       what       |     code      
+------------------+---------------
+ SKU never packed | BIS-BUT-200
+ SKU never packed | BIS-HWF-150
+ empty pallet     | PAL-2026-0014
+(3 rows)
+
+ problem | detail 
+---------+--------
+(0 rows)
+
+===== Part 5: Distribution =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 4
+INSERT 0 4
+INSERT 0 5
+INSERT 0 13
+CREATE VIEW
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+ shop_id |       name       |       location        | affected_packs 
+---------+------------------+-----------------------+----------------
+       1 | Seoudi Market    | Maadi, Cairo          |              3
+       2 | Seoudi Market    | Zamalek, Cairo        |              9
+       3 | Carrefour        | City Stars, Nasr City |              3
+       4 | Abou Ahmed Kiosk | Zamalek, Cairo        |              2
+(4 rows)
+
+  pallet_code  |     shop      |   location   | packs_on_pallet | affected_packs | clean_packs 
+---------------+---------------+--------------+-----------------+----------------+-------------
+ PAL-2026-0002 | Seoudi Market | Maadi, Cairo |               2 |              1 |           1
+(1 row)
+
+       distributor       | shipment_id | shipment_date | affected_pallets 
+-------------------------+-------------+---------------+------------------
+ Nile Fresh Distribution |           1 | 2026-12-13    |                2
+ Nile Fresh Distribution |           3 | 2026-12-19    |                3
+ Canal Trading Co        |           4 | 2026-12-19    |                2
+ Delta Foods Logistics   |           5 | 2026-12-20    |                1
+(4 rows)
+
+ pallet_id |  pallet_code  
+-----------+---------------
+        12 | PAL-2026-0012
+(1 row)
+
+ pallet_id |  pallet_code  | built_date 
+-----------+---------------+------------
+        12 | PAL-2026-0012 | 2026-12-18
+        14 | PAL-2026-0014 | 2026-12-19
+(2 rows)
+
+          name           | shipments 
+-------------------------+-----------
+ Nile Fresh Distribution |         2
+ Delta Foods Logistics   |         2
+ Canal Trading Co        |         1
+ Upper Egypt Wholesale   |         0
+(4 rows)
+
+ shop_id 
+---------
+       1
+       2
+       3
+       4
+(4 rows)
+
+ shop_id 
+---------
+(0 rows)
+
+===== Part 6: Quarantine, Recall & Integration =====
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+INSERT 0 7
+INSERT 0 3
+INSERT 0 9
+UPDATE 1
+ setval 
+--------
+      7
+(1 row)
+
+ setval 
+--------
+      3
+(1 row)
+
+ setval 
+--------
+      9
+(1 row)
+
+CREATE VIEW
+       distributor       |       shop       |       location        | shipments | pallets | affected_packs | affected_kg 
+-------------------------+------------------+-----------------------+-----------+---------+----------------+-------------
+ Nile Fresh Distribution | Seoudi Market    | Maadi, Cairo          |         1 |       2 |              3 |         0.8
+ Nile Fresh Distribution | Seoudi Market    | Zamalek, Cairo        |         2 |       3 |              8 |         2.2
+ Delta Foods Logistics   | Seoudi Market    | Zamalek, Cairo        |         1 |       1 |              1 |         0.2
+ Canal Trading Co        | Carrefour        | City Stars, Nasr City |         1 |       1 |              3 |         0.6
+ Canal Trading Co        | Abou Ahmed Kiosk | Zamalek, Cairo        |         1 |       1 |              2 |         0.4
+ (factory)               | (factory)        | not on a pallet       |         0 |       0 |              1 |         0.4
+ (factory)               | (factory)        | pallet in factory     |         0 |       1 |              2 |         0.4
+(7 rows)
+
+  sku_code   |      product_name      | batch_code | best_before_date | affected_packs | at_shops | still_in_factory 
+-------------+------------------------+------------+------------------+----------------+----------+------------------
+ BIS-CCC-200 | Choc Chip Cookie 200 g | PB-001     | 2027-08-08       |              3 |        3 |                0
+ BIS-CCC-200 | Choc Chip Cookie 200 g | PB-005     | 2027-08-14       |              2 |        2 |                0
+ BIS-CCC-200 | Choc Chip Cookie 200 g | PB-006     | 2027-08-15       |             10 |        8 |                2
+ BIS-CCC-400 | Choc Chip Cookie 400 g | PB-001     | 2027-08-08       |              3 |        3 |                0
+ BIS-CCC-400 | Choc Chip Cookie 400 g | PB-005     | 2027-08-14       |              2 |        1 |                1
+(5 rows)
+
+ recall_code | lot_id |   ingredient   | supplier_lot_code |      opened_at      |      deadline       | state  | targets | packs_at_shops | notices | notices_in_time 
+-------------+--------+----------------+-------------------+---------------------+---------------------+--------+---------+----------------+---------+-----------------
+ RC-2026-001 |     18 | Cocoa powder   | SV-C-5            | 2026-12-15 11:00:00 | 2026-12-15 15:00:00 | closed |       0 |              0 |       0 |               0
+ RC-2026-002 |      2 | Wheat flour    | NM-1115           | 2026-12-19 09:00:00 | 2026-12-19 13:00:00 | open   |       5 |             17 |       4 |               3
+ RC-2026-003 |     11 | Milk chocolate | SV-2015           | 2026-12-20 10:00:00 | 2026-12-20 14:00:00 | open   |       5 |              8 |       5 |               5
+(3 rows)
+
+ recall_code |      distributor      |     shop      |    location    | affected_packs | hours_open_at_report 
+-------------+-----------------------+---------------+----------------+----------------+----------------------
+ RC-2026-002 | Delta Foods Logistics | Seoudi Market | Zamalek, Cairo |              1 |                 33.0
+(1 row)
+
+ recall_code |       distributor       |       shop       |       location        | channel |     notified_at     | minutes_after_opening | within_4h |   acknowledged_at   | packs_returned 
+-------------+-------------------------+------------------+-----------------------+---------+---------------------+-----------------------+-----------+---------------------+----------------
+ RC-2026-002 | Nile Fresh Distribution | Seoudi Market    | Zamalek, Cairo        | phone   | 2026-12-19 10:15:00 |                    75 | yes       | 2026-12-19 11:00:00 |              8
+ RC-2026-002 | Nile Fresh Distribution | Seoudi Market    | Maadi, Cairo          | phone   | 2026-12-19 10:20:00 |                    80 | yes       | 2026-12-19 12:30:00 |              3
+ RC-2026-002 | Canal Trading Co        | Carrefour        | City Stars, Nasr City | email   | 2026-12-19 11:40:00 |                   160 | yes       |                     |               
+ RC-2026-002 | Canal Trading Co        | Abou Ahmed Kiosk | Zamalek, Cairo        | sms     | 2026-12-19 14:05:00 |                   305 | LATE      | 2026-12-19 15:00:00 |              2
+ RC-2026-003 | Nile Fresh Distribution | Seoudi Market    | Maadi, Cairo          | phone   | 2026-12-20 10:30:00 |                    30 | yes       | 2026-12-20 10:45:00 |               
+ RC-2026-003 | Nile Fresh Distribution | Seoudi Market    | Zamalek, Cairo        | phone   | 2026-12-20 10:35:00 |                    35 | yes       |                     |               
+ RC-2026-003 | Canal Trading Co        | Carrefour        | City Stars, Nasr City | visit   | 2026-12-20 11:00:00 |                    60 | yes       | 2026-12-20 11:00:00 |              3
+ RC-2026-003 | Canal Trading Co        | Abou Ahmed Kiosk | Zamalek, Cairo        | email   | 2026-12-20 11:10:00 |                    70 | yes       |                     |               
+ RC-2026-003 | Delta Foods Logistics   | Seoudi Market    | Zamalek, Cairo        | phone   | 2026-12-20 12:45:00 |                   165 | yes       | 2026-12-20 13:10:00 |              1
+(9 rows)
+
+ batch_code | production_date | lot_id | ingredient | kg_used | quarantine_action_id | started_on |                     reason                      
+------------+-----------------+--------+------------+---------+----------------------+------------+-------------------------------------------------
+ PB-001     | 2026-12-10      |      4 | Hazelnuts  |   25.00 |                    3 | 2026-11-26 | Aflatoxin test result pending from external lab
+ PB-003     | 2026-12-13      |      4 | Hazelnuts  |   20.00 |                    3 | 2026-11-26 | Aflatoxin test result pending from external lab
+(2 rows)
+
+ lot_id |     ingredient      |        supplier        | supplier_lot_code | started_on | released_on | outcome  | days_held |                         reason                          
+--------+---------------------+------------------------+-------------------+------------+-------------+----------+-----------+---------------------------------------------------------
+      2 | Wheat flour         | Nile Mills             | NM-1115           | 2026-11-15 | 2026-11-16  | released |         1 | Intake moisture reading above 14.5 %
+      2 | Wheat flour         | Nile Mills             | NM-1115           | 2026-12-19 |             | open     |         1 | Nile Mills notice: metal fragments found in mill line 3
+      4 | Hazelnuts           | Cairo Nuts Co          | CN-77             | 2026-11-26 |             | open     |        24 | Aflatoxin test result pending from external lab
+     11 | Milk chocolate      | Sweet Valley Chocolate | SV-2015           | 2026-12-20 |             | open     |         0 | Customer complaint: undeclared peanut traces
+     13 | Hazelnuts           | Cairo Nuts Co          | CN-81             | 2026-12-08 | 2026-12-09  | released |         1 | Two torn bags on delivery
+     17 | Skimmed milk powder | Delta Dairy            | DD-SMP-3          | 2026-11-12 | 2026-11-14  | rejected |         2 | Intake sample positive for Salmonella
+     18 | Cocoa powder        | Sweet Valley Chocolate | SV-C-5            | 2026-12-15 | 2026-12-16  | released |         1 | Supplier warned of a possible mislabelled pallet
+(7 rows)
+
+ lot_id | ingredient | started_on | packed_batches_reached | shops_reached | packs_at_shops 
+--------+------------+------------+------------------------+---------------+----------------
+      4 | Hazelnuts  | 2026-11-26 |                      3 |             4 |             17
+(1 row)
+
+ recall_code |      opened_at      |  pallet_code  | shipment_id | shipment_date |      distributor      |     shop      |    location    
+-------------+---------------------+---------------+-------------+---------------+-----------------------+---------------+----------------
+ RC-2026-002 | 2026-12-19 09:00:00 | PAL-2026-0013 |           5 | 2026-12-20    | Delta Foods Logistics | Seoudi Market | Zamalek, Cairo
+(1 row)
+
+ lot_id |   ingredient   | supplier_lot_code |   status    | rework_steps | quarantined_since 
+--------+----------------+-------------------+-------------+--------------+-------------------
+     11 | Milk chocolate | SV-2015           | quarantined |            0 | 2026-12-20
+      2 | Wheat flour    | NM-1115           | quarantined |            1 | 2026-12-19
+      4 | Hazelnuts      | CN-77             | quarantined |            1 | 2026-11-26
+(3 rows)
+
+ pack_id | batch_id | pallet_id | shipment_id | distributor_id | shop_id | where_now 
+---------+----------+-----------+-------------+----------------+---------+-----------
+(0 rows)
+
+===== Whole project: every data check must return 0 rows =====
+ part  | problems 
+-------+----------
+ part3 |        0
+ part4 |        0
+ part5 |        0
+ part6 |        0
+(4 rows)
+
+===== Whole project: rows per table =====
+        table_name         | row_count 
+---------------------------+-----------
+ supplier                  |         6
+ ingredient                |        12
+ allergen                  |         5
+ ingredient_allergen       |         7
+ ingredient_lot            |        19
+ recipe                    |         4
+ recipe_version            |         8
+ recipe_version_ingredient |        50
+ production_batch          |         6
+ batch_input               |        42
+ rework                    |         4
+ product                   |         6
+ pack                      |        32
+ pallet                    |        15
+ pallet_pack               |        31
+ shop                      |         4
+ distributor               |         4
+ shipment                  |         5
+ shipment_pallet           |        13
+ quarantine_action         |         7
+ recall_action             |         3
+ recall_notice             |         9
+(22 rows)
+
