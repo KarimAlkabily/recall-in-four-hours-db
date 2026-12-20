@@ -1,5 +1,5 @@
 <mxfile host="app.diagrams.net">
-  <diagram id="ER_logical_parts1-4" name="Logical model (3NF) - Parts 1-4">
+  <diagram id="ER_logical_parts1-5" name="Logical model (3NF) - Parts 1-5">
     <mxGraphModel dx="1412" dy="858" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1750" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -321,7 +321,7 @@
         <mxCell id="h8y13tGUOyxgqOg8i39f-2" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="distributor_id INT   [PK]" vertex="1">
           <mxGeometry height="26" width="250" y="32" as="geometry" />
         </mxCell>
-        <mxCell id="h8y13tGUOyxgqOg8i39f-4" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name VARCHAR(100) " vertex="1">
+        <mxCell id="h8y13tGUOyxgqOg8i39f-4" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name VARCHAR(100) UNIQUE" vertex="1">
           <mxGeometry height="26" width="250" y="58" as="geometry" />
         </mxCell>
         <mxCell id="h8y13tGUOyxgqOg8i39f-5" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="location VARCHAR(500)" vertex="1">
@@ -331,7 +331,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="h8y13tGUOyxgqOg8i39f-9" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=light-dark(#0050EF,#8868FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#FFFFFF);" value="shop" vertex="1">
-          <mxGeometry height="110" width="250" x="1930" y="1210" as="geometry" />
+          <mxGeometry height="136" width="250" x="1930" y="1210" as="geometry" />
         </mxCell>
         <mxCell id="h8y13tGUOyxgqOg8i39f-10" parent="h8y13tGUOyxgqOg8i39f-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="shop_id INT   [PK]" vertex="1">
           <mxGeometry height="26" width="250" y="32" as="geometry" />
@@ -341,6 +341,9 @@
         </mxCell>
         <mxCell id="h8y13tGUOyxgqOg8i39f-12" parent="h8y13tGUOyxgqOg8i39f-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="location VARCHAR(500)" vertex="1">
           <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="shop_unique" parent="h8y13tGUOyxgqOg8i39f-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="UNIQUE (name, location)" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
         </mxCell>
         <mxCell id="h8y13tGUOyxgqOg8i39f-27" edge="1" parent="1" source="h8y13tGUOyxgqOg8i39f-13" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERmandOne;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="h8y13tGUOyxgqOg8i39f-1">
           <mxGeometry relative="1" as="geometry" />

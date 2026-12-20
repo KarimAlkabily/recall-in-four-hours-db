@@ -1,5 +1,5 @@
 <mxfile host="app.diagrams.net">
-  <diagram id="ER_conceptual_parts1-4" name="Conceptual E-R - Parts 1-4">
+  <diagram id="ER_conceptual_parts1-5" name="Conceptual E-R - Parts 1-5">
     <mxGraphModel dx="1584" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1750" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -303,7 +303,7 @@
         <mxCell id="9xgm3oWSP4mBKJTGO-AE-15" edge="1" parent="1" source="9xgm3oWSP4mBKJTGO-AE-16" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERmandOne;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="9xgm3oWSP4mBKJTGO-AE-6" value="arrives at">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="9xgm3oWSP4mBKJTGO-AE-26" edge="1" parent="1" source="pallet" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=ERzeroToMany;startFill=0;endArrow=ERzeroToOne;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="9xgm3oWSP4mBKJTGO-AE-11" value="is delivered to">
+        <mxCell id="9xgm3oWSP4mBKJTGO-AE-26" edge="1" parent="1" source="pallet" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=ERzeroToMany;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="9xgm3oWSP4mBKJTGO-AE-11" value="is delivered to">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1390" y="1210" as="sourcePoint" />
           </mxGeometry>
