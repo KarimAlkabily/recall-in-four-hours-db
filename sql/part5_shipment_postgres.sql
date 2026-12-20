@@ -126,9 +126,12 @@ WHERE NOT EXISTS (SELECT 1 FROM pallet_pack pp WHERE pp.pallet_id = pl.pallet_id
 -- the pallet has left, and the row may be neither moved nor removed: that is the rule "a pallet is
 -- assigned to one shop from the moment it moves", and a primary key alone cannot enforce it, because
 -- the key stops a second row, not an UPDATE.
+-- The same holds the other way round: a pallet still at the dock may not be moved onto a load that
+-- has already left, because that would record a delivery that never happened.
 CREATE OR REPLACE FUNCTION trg_shipment_pallet_validate() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
-    left_on DATE;
+    left_on     DATE;
+    new_left_on DATE;
 BEGIN
     SELECT shipment_date INTO left_on
     FROM shipment WHERE shipment_id = OLD.shipment_id;
@@ -149,8 +152,20 @@ BEGIN
         END IF;
     END IF;
 
+    -- moving a pallet onto another load: that load must not have left yet
+    IF TG_OP = 'UPDATE' AND NEW.shipment_id IS DISTINCT FROM OLD.shipment_id THEN
+        SELECT shipment_date INTO new_left_on
+        FROM shipment WHERE shipment_id = NEW.shipment_id;
+
+        IF new_left_on <= CURRENT_DATE THEN                -- NULL (unknown shipment): the foreign key reports it
+            RAISE EXCEPTION 'shipment_pallet: pallet % cannot be moved onto shipment % (%), that load has already left',
+                OLD.pallet_id, NEW.shipment_id, new_left_on;
+        END IF;
+    END IF;
+
     RETURN COALESCE(NEW, OLD);
 END $$;
+
 
 CREATE TRIGGER shipment_pallet_validate
     BEFORE UPDATE OR DELETE ON shipment_pallet
