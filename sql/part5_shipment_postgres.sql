@@ -119,7 +119,44 @@ FROM shipment_pallet sp
 JOIN pallet pl ON pl.pallet_id = sp.pallet_id
 WHERE NOT EXISTS (SELECT 1 FROM pallet_pack pp WHERE pp.pallet_id = pl.pallet_id);
 
--- ===== 4. Functions =====
+-- ===== 4. Validation triggers (rules a CHECK cannot see, because they read another table) =====
+-- A shipment_pallet row is the pallet's delivery: it says which load carried it and which shop it
+-- went to. While that load is still at the dock (its shipment date has not arrived) the pallet can
+-- still be re-planned onto another load, so the row may be moved. Once the shipment date has arrived
+-- the pallet has left, and the row may be neither moved nor removed: that is the rule "a pallet is
+-- assigned to one shop from the moment it moves", and a primary key alone cannot enforce it, because
+-- the key stops a second row, not an UPDATE.
+CREATE OR REPLACE FUNCTION trg_shipment_pallet_validate() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+    left_on DATE;
+BEGIN
+    SELECT shipment_date INTO left_on
+    FROM shipment WHERE shipment_id = OLD.shipment_id;
+
+    IF left_on IS NULL THEN
+        RETURN COALESCE(NEW, OLD);                        -- unknown shipment: the foreign key reports it
+    END IF;
+
+    IF left_on <= CURRENT_DATE THEN
+        IF TG_OP = 'DELETE' THEN
+            RAISE EXCEPTION 'shipment_pallet: pallet % left on shipment % (%) and cannot be taken off it',
+                OLD.pallet_id, OLD.shipment_id, left_on;
+        END IF;
+        IF NEW.shipment_id IS DISTINCT FROM OLD.shipment_id
+           OR NEW.shop_id  IS DISTINCT FROM OLD.shop_id THEN
+            RAISE EXCEPTION 'shipment_pallet: pallet % left on shipment % (%) and cannot be moved to shipment % / shop %',
+                OLD.pallet_id, OLD.shipment_id, left_on, NEW.shipment_id, NEW.shop_id;
+        END IF;
+    END IF;
+
+    RETURN COALESCE(NEW, OLD);
+END $$;
+
+CREATE TRIGGER shipment_pallet_validate
+    BEFORE UPDATE OR DELETE ON shipment_pallet
+    FOR EACH ROW EXECUTE FUNCTION trg_shipment_pallet_validate();
+
+-- ===== 5. Functions =====
 -- The recall walk needs "every batch this lot reached, rework included" in three different queries,
 -- so it lives in one function instead of being copied into each. It is the same recursive walk as
 -- Part 3 Q4: the path array is the cycle guard, so bad data cannot make it loop for ever.
@@ -155,7 +192,7 @@ AS $$
     ORDER BY shop_id;
 $$;
 
--- ===== 5. Queries =====
+-- ===== 6. Queries =====
 -- The recall direction is lot -> batch (rework included) -> pack -> pallet -> shipment -> shop.
 -- The lot is given by lot_id, as in Parts 3 and 4, because supplier_lot_code is only unique per
 -- supplier and ingredient. Change the lot_id in the first line of each query as needed.

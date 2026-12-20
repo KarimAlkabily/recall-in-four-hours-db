@@ -11,6 +11,8 @@ INSERT 0 5
 INSERT 0 13
 CREATE VIEW
 CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
 CREATE FUNCTION
  shop_id |       name       |       location        | affected_packs 
 ---------+------------------+-----------------------+----------------

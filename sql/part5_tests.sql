@@ -1,4 +1,4 @@
--- Recall in Four Hours - Part 5: constraint, data-check and recall tests
+-- Recall in Four Hours - Part 5: constraint, trigger, data-check and recall tests
 -- Run AFTER part1 to part5, from the repository root, WITHOUT ON_ERROR_STOP:
 --   psql -d recall -f sql/part5_tests.sql
 -- Every "must FAIL" test is expected to print an ERROR. Nothing here changes the sample data: the
@@ -40,9 +40,37 @@ INSERT INTO shipment_pallet (pallet_id, shipment_id, shop_id) VALUES (12, 1, NUL
 \echo T11 deleting a shipment that still has pallets (FOREIGN KEY, no ON DELETE CASCADE)
 DELETE FROM shipment WHERE shipment_id = 1;
 
-\echo ===== B. Must be ACCEPTED, then reported by v_part5_data_checks (rolled back) =====
+\echo ===== B. Must FAIL: the trigger, on a pallet whose load has already left =====
+\echo     Shipment 1 is dated 2026-12-13, so pallet 3 has left and its row is fixed.
 
-\echo T12 a shipment dated before the pallet was built, an empty pallet shipped, and a shipment with
+\echo T12 moving a delivered pallet to another shipment (trigger shipment_pallet_validate)
+UPDATE shipment_pallet SET shipment_id = 2 WHERE pallet_id = 3;
+
+\echo T13 moving a delivered pallet to another shop (trigger)
+UPDATE shipment_pallet SET shop_id = 1 WHERE pallet_id = 3;
+
+\echo T14 taking a delivered pallet off its shipment (trigger, DELETE)
+DELETE FROM shipment_pallet WHERE pallet_id = 3;
+
+\echo ===== C. Must be ACCEPTED, then reported by v_part5_data_checks (rolled back) =====
+
+\echo T15 a pallet can still be re-planned while its load has not left: a shipment dated in the
+\echo     future, moved to another future shipment, is allowed (rolled back)
+BEGIN;
+INSERT INTO shipment (distributor_id, shipment_date) VALUES (4, CURRENT_DATE + 30), (4, CURRENT_DATE + 40);
+INSERT INTO shipment_pallet (pallet_id, shipment_id, shop_id)
+SELECT 12, shipment_id, 1 FROM shipment WHERE distributor_id = 4 AND shipment_date = CURRENT_DATE + 30;
+UPDATE shipment_pallet
+SET shipment_id = (SELECT shipment_id FROM shipment WHERE distributor_id = 4 AND shipment_date = CURRENT_DATE + 40)
+WHERE pallet_id = 12;
+SELECT pallet_id, shipment_id, shop_id FROM shipment_pallet WHERE pallet_id = 12;
+ROLLBACK;
+
+\echo T16 an UPDATE that does not move the pallet or change its shop is allowed even after delivery
+\echo     (the trigger guards the move, not the row)
+UPDATE shipment_pallet SET shipment_id = shipment_id, shop_id = shop_id WHERE pallet_id = 3;
+
+\echo T17 a shipment dated before the pallet was built, an empty pallet shipped, and a shipment with
 \echo     no pallets. A CHECK cannot see another table, so these are reported by the view instead.
 BEGIN;
 INSERT INTO shipment (distributor_id, shipment_date) VALUES (4, '2026-01-01'), (4, '2026-12-21');
@@ -53,17 +81,9 @@ SELECT 14, shipment_id, 2 FROM shipment WHERE distributor_id = 4 AND shipment_da
 SELECT * FROM v_part5_data_checks ORDER BY problem, detail;
 ROLLBACK;
 
-\echo T13 a delivered pallet can be MOVED to another shipment or shop by UPDATE: the key refuses a
-\echo     second row for the pallet, but nothing in Part 5 refuses re-assignment (rolled back).
-\echo     A trigger like the ones in Part 3 would close this; the sample data is never updated in place.
-BEGIN;
-UPDATE shipment_pallet SET shipment_id = 2, shop_id = 1 WHERE pallet_id = 3;
-SELECT pallet_id, shipment_id, shop_id FROM shipment_pallet WHERE pallet_id = 3;
-ROLLBACK;
+\echo ===== D. The recall queries =====
 
-\echo ===== C. The recall queries =====
-
-\echo T14 shops that hold packs from lot 2: 4 shops, 17 packs in total
+\echo T18 shops that hold packs from lot 2: 4 shops, 17 packs in total
 SELECT COUNT(*) AS shops, SUM(affected_packs) AS affected_packs FROM (
     SELECT s.shop_id, COUNT(*) AS affected_packs
     FROM   batches_from_lot(2) b
@@ -74,7 +94,7 @@ SELECT COUNT(*) AS shops, SUM(affected_packs) AS affected_packs FROM (
     GROUP BY s.shop_id
 ) q;
 
-\echo T15 pallets only partly affected by lot 7: 1 pallet, 2 packs, 1 of them affected
+\echo T19 pallets only partly affected by lot 7: 1 pallet, 2 packs, 1 of them affected
 WITH affected AS (
     SELECT pp.pallet_id, COUNT(*) AS affected_packs
     FROM   batches_from_lot(7) b
@@ -92,7 +112,7 @@ JOIN   on_pallet op ON op.pallet_id = pl.pallet_id
 JOIN   affected  a  ON a.pallet_id  = pl.pallet_id
 WHERE  a.affected_packs < op.packs_on_pallet;
 
-\echo T16 the same query for lot 2 returns no rows: every pallet built from its batches is wholly affected
+\echo T20 the same query for lot 2 returns no rows: every pallet built from its batches is wholly affected
 WITH affected AS (
     SELECT pp.pallet_id, COUNT(*) AS affected_packs
     FROM   batches_from_lot(2) b
@@ -108,17 +128,17 @@ JOIN   on_pallet op ON op.pallet_id = pl.pallet_id
 JOIN   affected  a  ON a.pallet_id  = pl.pallet_id
 WHERE  a.affected_packs < op.packs_on_pallet;
 
-\echo T17 pallets that never left the factory: 2 (12 holds two packs, 14 is empty)
+\echo T21 pallets that never left the factory: 2 (12 holds two packs, 14 is empty)
 SELECT COUNT(*) AS pallets_never_shipped,
        COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM pallet_pack pp WHERE pp.pallet_id = pl.pallet_id)) AS with_packs
 FROM   pallet pl
 LEFT   JOIN shipment_pallet sp ON sp.pallet_id = pl.pallet_id
 WHERE  sp.pallet_id IS NULL;
 
-\echo T18 a lot that reached no shop: lot 18 went into a batch that was never packed
+\echo T22 a lot that reached no shop: lot 18 went into a batch that was never packed
 SELECT COUNT(*) AS shops FROM shops_from_lot(18);
 
-\echo T19 lot 2 reached 3 batches (PB-005 and PB-006 only through rework) and 9 pallets
+\echo T23 lot 2 reached 3 batches (PB-005 and PB-006 only through rework) and 9 pallets
 SELECT COUNT(*) AS batches FROM batches_from_lot(2);
 SELECT COUNT(DISTINCT sp.pallet_id) AS pallets
 FROM   batches_from_lot(2) b
@@ -126,9 +146,9 @@ JOIN   pack            p  ON p.batch_id   = b.batch_id
 JOIN   pallet_pack     pp ON pp.pack_id   = p.pack_id
 JOIN   shipment_pallet sp ON sp.pallet_id = pp.pallet_id;
 
-\echo ===== D. Reset script is safe while a later part exists (rolled back) =====
+\echo ===== E. Reset script is safe while a later part exists (rolled back) =====
 
-\echo T20 a Part 6 table points at shipment; part5_reset.sql must refuse to drop it and change nothing
+\echo T24 a Part 6 table points at shipment; part5_reset.sql must refuse to drop it and change nothing
 BEGIN;
 CREATE TABLE quarantine_action (action_id INT PRIMARY KEY, shipment_id INT REFERENCES shipment (shipment_id));
 \i sql/part5_reset.sql
