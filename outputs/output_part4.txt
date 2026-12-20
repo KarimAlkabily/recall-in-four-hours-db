@@ -1,0 +1,126 @@
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 6
+INSERT 0 32
+INSERT 0 15
+INSERT 0 31
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+     32
+(1 row)
+
+ setval 
+--------
+     15
+(1 row)
+
+ setval 
+--------
+     31
+(1 row)
+
+CREATE VIEW
+  pallet_code  | affected_packs | packs_on_pallet 
+---------------+----------------+-----------------
+ PAL-2026-0001 |              2 |               2
+ PAL-2026-0002 |              2 |               2
+ PAL-2026-0003 |              3 |               3
+ PAL-2026-0008 |              3 |               3
+ PAL-2026-0009 |              1 |               1
+ PAL-2026-0010 |              3 |               3
+ PAL-2026-0011 |              2 |               2
+ PAL-2026-0012 |              2 |               2
+ PAL-2026-0013 |              1 |               1
+(9 rows)
+
+ pallet_code 
+-------------
+(0 rows)
+
+ pack_code | batch_code |  sku_code   
+-----------+------------+-------------
+ PK-000020 | PB-005     | BIS-CCC-400
+(1 row)
+
+  sku_code   |      product_name      | affected_packs | of_which_on_pallets 
+-------------+------------------------+----------------+---------------------
+ BIS-CCC-200 | Choc Chip Cookie 200 g |             12 |                  12
+ BIS-CCC-400 | Choc Chip Cookie 400 g |              2 |                   1
+ BIS-CRK-250 | Plain Cracker 250 g    |              4 |                   4
+ BIS-CRK-500 | Plain Cracker 500 g    |              2 |                   2
+(4 rows)
+
+ lot_id |   ingredient   | supplier_lot_code |   status    | rework_steps |          via_batches           
+--------+----------------+-------------------+-------------+--------------+--------------------------------
+      7 | Wheat flour    | NM-1201           | available   |            0 | PB-005, PB-006
+      8 | Butter         | DD-560            | available   |            0 | PB-005, PB-006
+     11 | Milk chocolate | SV-2015           | quarantined |            0 | PB-006
+     12 | Eggs           | GE-88             | available   |            0 | PB-001, PB-002, PB-005, PB-006
+     13 | Hazelnuts      | CN-81             | available   |            0 | PB-002, PB-005, PB-006
+     14 | Sugar          | NM-S-10           | available   |            0 | PB-002, PB-005, PB-006
+     15 | Salt           | L-100             | available   |            0 | PB-001, PB-002, PB-005, PB-006
+     16 | Baking powder  | L-100             | available   |            0 | PB-001, PB-002, PB-005, PB-006
+      2 | Wheat flour    | NM-1115           | quarantined |            1 | PB-001
+      3 | Butter         | DD-550            | available   |            1 | PB-001, PB-002
+      4 | Hazelnuts      | CN-77             | quarantined |            1 | PB-001
+      5 | Sugar          | NM-S-09           | available   |            1 | PB-001
+      6 | Wheat flour    | NM-1120           | available   |            1 | PB-002
+     10 | Milk chocolate | SV-2001           | available   |            1 | PB-001, PB-002, PB-005
+(14 rows)
+
+ lot_id |     ingredient      | supplier_lot_code | kg_in_batch 
+--------+---------------------+-------------------+-------------
+      7 | Wheat flour         | NM-1201           |      225.00
+     15 | Salt                | L-100             |        6.00
+     16 | Baking powder       | L-100             |        9.00
+     19 | Vegetable margarine | DD-MG-1           |       60.00
+(4 rows)
+
+ pack_code |  sku_code   | batch_code | packed_date | best_before_date |  pallet_code  
+-----------+-------------+------------+-------------+------------------+---------------
+ PK-000020 | BIS-CCC-400 | PB-005     | 2026-12-17  | 2027-08-14       | 
+ PK-000023 | BIS-CCC-200 | PB-006     | 2026-12-18  | 2027-08-15       | PAL-2026-0010
+(2 rows)
+
+  pallet_code  | packs | batches | skus 
+---------------+-------+---------+------
+ PAL-2026-0002 |     2 |       2 |    1
+ PAL-2026-0007 |     4 |       1 |    2
+ PAL-2026-0008 |     3 |       2 |    1
+(3 rows)
+
+ batch_code |  sku_code   | packs 
+------------+-------------+-------
+ PB-001     | BIS-CCC-200 |     3
+ PB-001     | BIS-CCC-400 |     3
+ PB-002     | BIS-CCC-200 |     6
+ PB-003     |             |     0
+ PB-004     | BIS-CRK-250 |     4
+ PB-004     | BIS-CRK-500 |     2
+ PB-005     | BIS-CCC-200 |     2
+ PB-005     | BIS-CCC-400 |     2
+ PB-006     | BIS-CCC-200 |    10
+(9 rows)
+
+       what       |     code      
+------------------+---------------
+ SKU never packed | BIS-BUT-200
+ SKU never packed | BIS-HWF-150
+ empty pallet     | PAL-2026-0014
+(3 rows)
+
+ problem | detail 
+---------+--------
+(0 rows)
+

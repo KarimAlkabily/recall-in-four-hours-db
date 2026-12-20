@@ -1,0 +1,129 @@
+===== A. Must FAIL: table constraints (the nine statements of the Part 4 document) =====
+T1 a pack on two pallets (UNIQUE on pallet_pack.pack_id)
+psql:sql/part4_tests.sql:10: ERROR:  duplicate key value violates unique constraint "pallet_pack_pack_id_key"
+DETAIL:  Key (pack_id)=(1) already exists.
+T2 duplicate pack code (UNIQUE)
+psql:sql/part4_tests.sql:13: ERROR:  duplicate key value violates unique constraint "pack_pack_code_key"
+DETAIL:  Key (pack_code)=(PK-000001) already exists.
+T3 best-before not after the packed date (CHECK)
+psql:sql/part4_tests.sql:16: ERROR:  new row for relation "pack" violates check constraint "pack_check"
+DETAIL:  Failing row contains (34, PK-000901, 1, 1, 2026-12-11, 2026-12-11).
+T4 pack from a batch that does not exist (FOREIGN KEY)
+psql:sql/part4_tests.sql:19: ERROR:  insert or update on table "pack" violates foreign key constraint "pack_batch_id_fkey"
+DETAIL:  Key (batch_id)=(99) is not present in table "production_batch".
+T5 pack of a product that does not exist (FOREIGN KEY)
+psql:sql/part4_tests.sql:22: ERROR:  insert or update on table "pack" violates foreign key constraint "pack_product_id_fkey"
+DETAIL:  Key (product_id)=(99) is not present in table "product".
+T6 pallet_pack row for a pallet that does not exist (FOREIGN KEY)
+psql:sql/part4_tests.sql:25: ERROR:  insert or update on table "pallet_pack" violates foreign key constraint "pallet_pack_pallet_id_fkey"
+DETAIL:  Key (pallet_id)=(99) is not present in table "pallet".
+T7 product with zero shelf life (CHECK)
+psql:sql/part4_tests.sql:28: ERROR:  new row for relation "product" violates check constraint "product_shelf_life_days_check"
+DETAIL:  Failing row contains (7, BIS-ZERO, Bad product, 1, 200, 0).
+T8 product of a recipe that does not exist (FOREIGN KEY)
+psql:sql/part4_tests.sql:31: ERROR:  insert or update on table "product" violates foreign key constraint "product_recipe_id_fkey"
+DETAIL:  Key (recipe_id)=(99) is not present in table "recipe".
+T9 deleting a pack that stands on a pallet (FOREIGN KEY, no ON DELETE CASCADE)
+psql:sql/part4_tests.sql:34: ERROR:  update or delete on table "pack" violates foreign key constraint "pallet_pack_pack_id_fkey" on table "pallet_pack"
+DETAIL:  Key (pack_id)=(1) is still referenced from table "pallet_pack".
+===== B. Must FAIL: the rest of the keys, added in review =====
+T10 product with zero net weight (CHECK)
+psql:sql/part4_tests.sql:39: ERROR:  new row for relation "product" violates check constraint "product_net_weight_g_check"
+DETAIL:  Failing row contains (9, BIS-ZEROG, Bad product, 1, 0, 30).
+T11 duplicate SKU code (UNIQUE)
+psql:sql/part4_tests.sql:42: ERROR:  duplicate key value violates unique constraint "product_sku_code_key"
+DETAIL:  Key (sku_code)=(BIS-CCC-200) already exists.
+T12 duplicate pallet code (UNIQUE)
+psql:sql/part4_tests.sql:45: ERROR:  duplicate key value violates unique constraint "pallet_pallet_code_key"
+DETAIL:  Key (pallet_code)=(PAL-2026-0001) already exists.
+T13 a pack with no batch at all (NOT NULL)
+psql:sql/part4_tests.sql:48: ERROR:  null value in column "batch_id" of relation "pack" violates not-null constraint
+DETAIL:  Failing row contains (37, PK-000905, null, 1, 2026-12-11, 2027-08-08).
+T14 moving a pack to a batch that does not exist (FOREIGN KEY on UPDATE)
+psql:sql/part4_tests.sql:51: ERROR:  insert or update on table "pack" violates foreign key constraint "pack_batch_id_fkey"
+DETAIL:  Key (batch_id)=(99) is not present in table "production_batch".
+T15 deleting a pallet that still holds packs (FOREIGN KEY, no ON DELETE CASCADE)
+psql:sql/part4_tests.sql:54: ERROR:  update or delete on table "pallet" violates foreign key constraint "pallet_pack_pallet_id_fkey" on table "pallet_pack"
+DETAIL:  Key (pallet_id)=(1) is still referenced from table "pallet_pack".
+T16 deleting a product that still has packs (FOREIGN KEY, no ON DELETE CASCADE)
+psql:sql/part4_tests.sql:57: ERROR:  update or delete on table "product" violates foreign key constraint "pack_product_id_fkey" on table "pack"
+DETAIL:  Key (product_id)=(1) is still referenced from table "pack".
+===== C. Must be ACCEPTED, then reported by v_part4_data_checks (rolled back) =====
+T17 a cracker pack made from a cookie batch, on a pallet built before the pack was packed.
+A CHECK cannot see another table, so both rules are reported by the view instead of refused.
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+                         problem                         |          detail           
+---------------------------------------------------------+---------------------------
+ pack product is made from another recipe than the batch | PK-000904
+ pallet built before one of its packs was packed         | PAL-2026-0900 / PK-000904
+(2 rows)
+
+ROLLBACK
+===== D. The two traces =====
+T18 forward trace of lot 2 (Wheat flour NM-1115): 3 batches, 9 pallets, 20 packs, 1 affected pack with no pallet
+ affected_batches | pallets | affected_packs | packs_with_no_pallet 
+------------------+---------+----------------+----------------------
+                3 |       9 |             20 |                    1
+(1 row)
+
+T19 backward trace of PK-000023: 14 lots, 8 of them from its own batch (0 rework steps)
+ lots | lots_from_own_batch | deepest_rework_steps 
+------+---------------------+----------------------
+   14 |                   8 |                    2
+(1 row)
+
+T20 a rework chain of any length is followed to the end (14 extra hops, rolled back).
+A depth-capped trace returns no rows here; the path-array guard returns all 14 lots.
+BEGIN
+INSERT 0 14
+INSERT 0 14
+INSERT 0 1
+ lots_at_the_far_end | deepest_path_steps 
+---------------------+--------------------
+                  14 |                 16
+(1 row)
+
+ROLLBACK
+T21 cycle guard of the backward trace: force a loop X1 -> X2 -> X3 -> X1 and PB-006 -> X3
+(trigger switched off inside a rolled-back transaction). The walk must stop and list each batch once.
+BEGIN
+INSERT 0 3
+ALTER TABLE
+INSERT 0 4
+ batch_id | rework_steps 
+----------+--------------
+        6 |            0
+        1 |            1
+        2 |            1
+        5 |            1
+      303 |            1
+      302 |            2
+      301 |            3
+(7 rows)
+
+ROLLBACK
+===== E. Reset script is safe while a later part exists (rolled back) =====
+T22 a Part 5 table points at pallet; part4_reset.sql must refuse to drop pallet and change nothing
+BEGIN
+CREATE TABLE
+DROP VIEW
+DROP TABLE
+DROP TABLE
+psql:sql/part4_reset.sql:8: ERROR:  cannot drop table pallet because other objects depend on it
+DETAIL:  constraint shipment_pallet_pallet_id_fkey on table shipment_pallet depends on table pallet
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+psql:sql/part4_reset.sql:9: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+===== Sample data is unchanged: data checks must return 0 rows =====
+ problem | detail 
+---------+--------
+(0 rows)
+
+ products | packs | pallets | pallet_packs 
+----------+-------+---------+--------------
+        6 |    32 |      15 |           31
+(1 row)
+
