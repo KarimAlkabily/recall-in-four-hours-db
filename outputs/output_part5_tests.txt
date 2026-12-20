@@ -1,20 +1,56 @@
 ===== A. Must FAIL: table constraints =====
 T1 the same pallet in a second shipment (PRIMARY KEY on shipment_pallet.pallet_id)
+psql:sql/part5_tests.sql:11: ERROR:  duplicate key value violates unique constraint "shipment_pallet_pkey"
+DETAIL:  Key (pallet_id)=(3) already exists.
 T2 a shipment with no distributor (NOT NULL)
+psql:sql/part5_tests.sql:14: ERROR:  null value in column "distributor_id" of relation "shipment" violates not-null constraint
+DETAIL:  Failing row contains (21, null, 2026-12-21).
 T3 a shipment with no date (NOT NULL)
+psql:sql/part5_tests.sql:17: ERROR:  null value in column "shipment_date" of relation "shipment" violates not-null constraint
+DETAIL:  Failing row contains (22, 1, null).
 T4 a shipment for a distributor that does not exist (FOREIGN KEY)
+psql:sql/part5_tests.sql:20: ERROR:  insert or update on table "shipment" violates foreign key constraint "shipment_distributor_id_fkey"
+DETAIL:  Key (distributor_id)=(99) is not present in table "distributor".
 T5 the same shop name at the same location twice (UNIQUE (name, location))
+psql:sql/part5_tests.sql:23: ERROR:  duplicate key value violates unique constraint "shop_name_location_key"
+DETAIL:  Key (name, location)=(Carrefour, City Stars, Nasr City) already exists.
 T6 a distributor whose name already exists (UNIQUE)
+psql:sql/part5_tests.sql:26: ERROR:  duplicate key value violates unique constraint "distributor_name_key"
+DETAIL:  Key (name)=(Canal Trading Co) already exists.
 T7 a shipment_pallet row for a pallet that does not exist (FOREIGN KEY)
+psql:sql/part5_tests.sql:29: ERROR:  insert or update on table "shipment_pallet" violates foreign key constraint "shipment_pallet_pallet_id_fkey"
+DETAIL:  Key (pallet_id)=(999) is not present in table "pallet".
 T8 a shipment_pallet row for a shipment that does not exist (FOREIGN KEY)
+psql:sql/part5_tests.sql:32: ERROR:  insert or update on table "shipment_pallet" violates foreign key constraint "shipment_pallet_shipment_id_fkey"
+DETAIL:  Key (shipment_id)=(999) is not present in table "shipment".
 T9 a shipment_pallet row for a shop that does not exist (FOREIGN KEY)
+psql:sql/part5_tests.sql:35: ERROR:  insert or update on table "shipment_pallet" violates foreign key constraint "shipment_pallet_shop_id_fkey"
+DETAIL:  Key (shop_id)=(999) is not present in table "shop".
 T10 a shipment_pallet row with no shop (NOT NULL)
+psql:sql/part5_tests.sql:38: ERROR:  null value in column "shop_id" of relation "shipment_pallet" violates not-null constraint
+DETAIL:  Failing row contains (12, 1, null).
 T11 deleting a shipment that still has pallets (FOREIGN KEY, no ON DELETE CASCADE)
+psql:sql/part5_tests.sql:41: ERROR:  update or delete on table "shipment" violates foreign key constraint "shipment_pallet_shipment_id_fkey" on table "shipment_pallet"
+DETAIL:  Key (shipment_id)=(1) is still referenced from table "shipment_pallet".
 ===== B. Must FAIL: the trigger, on a pallet whose load has already left =====
 Shipment 1 is dated 2026-12-13, so pallet 3 has left and its row is fixed.
 T12 moving a delivered pallet to another shipment (trigger shipment_pallet_validate)
+psql:sql/part5_tests.sql:47: ERROR:  shipment_pallet: pallet 3 left on shipment 1 (2026-12-13) and cannot be moved to shipment 2 / shop 2
+CONTEXT:  PL/pgSQL function trg_shipment_pallet_validate() line 20 at RAISE
 T13 moving a delivered pallet to another shop (trigger)
+psql:sql/part5_tests.sql:50: ERROR:  shipment_pallet: pallet 3 left on shipment 1 (2026-12-13) and cannot be moved to shipment 1 / shop 1
+CONTEXT:  PL/pgSQL function trg_shipment_pallet_validate() line 20 at RAISE
 T14 taking a delivered pallet off its shipment (trigger, DELETE)
+psql:sql/part5_tests.sql:53: ERROR:  shipment_pallet: pallet 3 left on shipment 1 (2026-12-13) and cannot be taken off it
+CONTEXT:  PL/pgSQL function trg_shipment_pallet_validate() line 15 at RAISE
+T14b moving a pallet that has not left onto a load that has already left (trigger, rolled back)
+pallet 12 is planned on a future load, then moved onto shipment 1 (2026-12-13)
+BEGIN
+INSERT 0 1
+INSERT 0 1
+psql:sql/part5_tests.sql:61: ERROR:  shipment_pallet: pallet 12 cannot be moved onto shipment 1 (2026-12-13), that load has already left
+CONTEXT:  PL/pgSQL function trg_shipment_pallet_validate() line 31 at RAISE
+ROLLBACK
 ===== C. Must be ACCEPTED, then reported by v_part5_data_checks (rolled back) =====
 T15 a pallet can still be re-planned while its load has not left: a shipment dated in the
 future, moved to another future shipment, is allowed (rolled back)
@@ -24,7 +60,7 @@ INSERT 0 1
 UPDATE 1
  pallet_id | shipment_id | shop_id 
 -----------+-------------+---------
-        12 |          10 |       1
+        12 |          26 |       1
 (1 row)
 
 ROLLBACK
@@ -41,9 +77,9 @@ INSERT 0 2
  empty pallet was shipped                                       | PAL-2026-0014
  pallet shipped before one of its packs was packed              | PAL-2026-0012 / PK-000028
  pallet shipped before one of its packs was packed              | PAL-2026-0012 / PK-000029
- pallet shipped in a shipment dated before the pallet was built | PAL-2026-0012 / shipment 11
- pallet shipped in a shipment dated before the pallet was built | PAL-2026-0014 / shipment 11
- shipment with no pallets on it                                 | shipment 12 / 2026-12-21
+ pallet shipped in a shipment dated before the pallet was built | PAL-2026-0012 / shipment 27
+ pallet shipped in a shipment dated before the pallet was built | PAL-2026-0014 / shipment 27
+ shipment with no pallets on it                                 | shipment 28 / 2026-12-21
 (6 rows)
 
 ROLLBACK
@@ -98,6 +134,9 @@ DO
 DROP FUNCTION
 DROP FUNCTION
 DROP FUNCTION
+psql:sql/part5_reset.sql:26: ERROR:  cannot drop desired object(s) because other objects depend on them
+DETAIL:  constraint quarantine_action_shipment_id_fkey on table quarantine_action depends on table shipment
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
 ROLLBACK
 ===== Sample data is unchanged: data checks must return 0 rows =====
  problem | detail 

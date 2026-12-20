@@ -52,6 +52,15 @@ UPDATE shipment_pallet SET shop_id = 1 WHERE pallet_id = 3;
 \echo T14 taking a delivered pallet off its shipment (trigger, DELETE)
 DELETE FROM shipment_pallet WHERE pallet_id = 3;
 
+\echo T14b moving a pallet that has not left onto a load that has already left (trigger, rolled back)
+\echo      pallet 12 is planned on a future load, then moved onto shipment 1 (2026-12-13)
+BEGIN;
+INSERT INTO shipment (distributor_id, shipment_date) VALUES (4, CURRENT_DATE + 30);
+INSERT INTO shipment_pallet (pallet_id, shipment_id, shop_id)
+SELECT 12, shipment_id, 1 FROM shipment WHERE distributor_id = 4 AND shipment_date = CURRENT_DATE + 30;
+UPDATE shipment_pallet SET shipment_id = 1 WHERE pallet_id = 12;
+ROLLBACK;
+
 \echo ===== C. Must be ACCEPTED, then reported by v_part5_data_checks (rolled back) =====
 
 \echo T15 a pallet can still be re-planned while its load has not left: a shipment dated in the
