@@ -9,6 +9,16 @@ This repository holds the schema and queries for **all six parts of the team pro
 - Queries: 45 across the six parts (4 + 5 + 6 + 11 + 8 + 11), each one saved with its output in `outputs/`
 - Verified: the six scripts run clean, in order, on a fresh PostgreSQL database, both one by one and through `sql/run_all.sql`, and the query output is saved in `outputs/`
 
+## Project documents
+
+The written deliverables of the brief are in `docs/`:
+
+- [`docs/solution_document.md`](docs/solution_document.md): the problem in our words, 17 client questions and the assumptions, every entity class, every relationship as two sentences, and the design decisions with the alternatives rejected
+- [`docs/normalization.md`](docs/normalization.md): two raw forms (the supplier's delivery note and the recall call sheet) taken from UNF to 3NF
+- [`docs/problems_log.md`](docs/problems_log.md): 10 real problems, what went wrong, why, the fix, and what we learned
+- [`docs/system_design.md`](docs/system_design.md): the bonus, with services and table ownership, architecture, patterns, the critical recall flow and security
+- [`docs/discussion_prep_member6.md`](docs/discussion_prep_member6.md) and [`docs/change_request_practice.sql`](docs/change_request_practice.sql): preparation for the discussion and a rehearsed change request
+
 ## What the system models
 
 The product story is flour, nuts and chocolate, so the data has to follow an allergen from the supplier's lot, through the ingredient, into a specific version of a recipe, and on into the batches that were made from it, including dough that came back from an earlier batch as rework.
