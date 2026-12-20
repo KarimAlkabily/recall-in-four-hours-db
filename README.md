@@ -55,13 +55,13 @@ Sample data shipped with the scripts: 6 suppliers, 12 ingredients, 5 allergens, 
 
 Conceptual model (entities and relationships, Part 1 in dark blue, Part 2 in green, Part 3 in orange, Part 4 in purple, Part 5 in bright blue, Part 6 in red):
 
-![Conceptual E-R diagram for Parts 1 to 5](diagrams/ER_conceptual_parts1-5.png)
+![Conceptual E-R diagram for Parts 1 to 6](diagrams/ER_conceptual_parts1-6.png)
 
 Logical model (relational, 3NF, with primary and foreign keys):
 
-![Logical model for Parts 1 to 5](diagrams/ER_logical_parts1-5.png)
+![Logical model for Parts 1 to 6](diagrams/ER_logical_parts1-6.png)
 
-The editable sources for both diagrams are in the same folder: `diagrams/ER_conceptual_parts1-6.drawio` and `diagrams/ER_logical_parts1-6.drawio`. They open for editing in [diagrams.net](https://app.diagrams.net) or the draw.io desktop app. The sources already include Part 6 (`quarantine_action`, `recall_action` and `recall_notice`, top right, in red); the two images above still show Parts 1 to 5 until they are exported again as `ER_conceptual_parts1-6.png` and `ER_logical_parts1-6.png`.
+The editable sources for both diagrams are in the same folder: `diagrams/ER_conceptual_parts1-6.drawio` and `diagrams/ER_logical_parts1-6.drawio`. They open for editing in [diagrams.net](https://app.diagrams.net) or the draw.io desktop app. Part 6 (`quarantine_action`, `recall_action` and `recall_notice`) is at the top right, in red. After editing a source, export it again with the draw.io desktop app (File, Export as, PNG) or from the command line: `draw.io --export --format png --scale 2 --border 20 --output diagrams/ER_logical_parts1-6.png diagrams/ER_logical_parts1-6.drawio`.
 
 In Part 6, `ingredient_lot` is held by zero or more `quarantine_action`s and recalled by zero or more `recall_action`s. A `pack` is the complaint behind zero or more recalls, while a recall names zero or one complaint pack. A recall sends zero or more `recall_notice`s, and each notice is sent to exactly one `distributor` about exactly one `shop`.
 
