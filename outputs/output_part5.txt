@@ -1,0 +1,63 @@
+DROP FUNCTION
+DROP FUNCTION
+DROP TABLE
+DROP TABLE
+DROP TABLE
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 4
+INSERT 0 5
+INSERT 0 13
+CREATE FUNCTION
+CREATE FUNCTION
+ shop_id |       name       |       location        | affected_packs 
+---------+------------------+-----------------------+----------------
+       1 | Seoudi Market    | Maadi, Cairo          |              3
+       2 | Seoudi Market    | Zamalek, Cairo        |              9
+       3 | Carrefour        | City Stars, Nasr City |              3
+       4 | Abou Ahmed Kiosk | Zamalek, Cairo        |              2
+(4 rows)
+
+       distributor       | shipment_id | shipment_date | affected_pallets 
+-------------------------+-------------+---------------+------------------
+ Nile Fresh Distribution |           1 | 2026-12-13    |                2
+ Nile Fresh Distribution |           3 | 2026-12-19    |                3
+ Canal Trading Co        |           4 | 2026-12-19    |                2
+ Delta Foods Logistics   |           5 | 2026-12-20    |                1
+(4 rows)
+
+ pallet_id |  pallet_code  
+-----------+---------------
+        12 | PAL-2026-0012
+(1 row)
+
+ pallet_id |  pallet_code  | built_date 
+-----------+---------------+------------
+        12 | PAL-2026-0012 | 2026-12-18
+        14 | PAL-2026-0014 | 2026-12-19
+(2 rows)
+
+          name           | shipments 
+-------------------------+-----------
+ Nile Fresh Distribution |         2
+ Delta Foods Logistics   |         2
+ Canal Trading Co        |         1
+ Upper Egypt Wholesale   |         0
+(4 rows)
+
+ shop_id 
+---------
+       1
+       2
+       3
+       4
+(4 rows)
+
+ shop_id 
+---------
+(0 rows)
+

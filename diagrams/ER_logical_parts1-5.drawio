@@ -1,0 +1,386 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="ER_logical_parts1-4" name="Logical model (3NF) - Parts 1-4">
+    <mxGraphModel dx="1412" dy="858" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="supplier" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="supplier" vertex="1">
+          <mxGeometry height="136" width="250" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="supplier_0" parent="supplier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="supplier_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="supplier_1" parent="supplier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name   VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="supplier_2" parent="supplier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="phone   VARCHAR(30)" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="supplier_3" parent="supplier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="email   VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="ingredient_lot" vertex="1">
+          <mxGeometry height="240" width="250" x="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_0" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="lot_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_1" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="ingredient_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_2" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="supplier_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_3" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="supplier_lot_code   VARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_4" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="received_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_5" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="expiry_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_6" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="quantity   DECIMAL(10,2) kg" vertex="1">
+          <mxGeometry height="26" width="250" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_lot_7" parent="ingredient_lot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="status   VARCHAR(20)" vertex="1">
+          <mxGeometry height="26" width="250" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="ingredient" vertex="1">
+          <mxGeometry height="84" width="250" x="420" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_0" parent="ingredient" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="ingredient_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_1" parent="ingredient" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name   VARCHAR(100) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#2E7D32;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="recipe" vertex="1">
+          <mxGeometry height="110" width="250" x="40" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_0" parent="recipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="recipe_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_1" parent="recipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name   VARCHAR(100) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_2" parent="recipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="description   VARCHAR(255)" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#2E7D32;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="recipe_version" vertex="1">
+          <mxGeometry height="188" width="250" x="40" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_0" parent="recipe_version" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="recipe_version_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_1" parent="recipe_version" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="recipe_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_2" parent="recipe_version" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="version_no   INT" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_3" parent="recipe_version" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="effective_from   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_4" parent="recipe_version" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="effective_to   DATE (NULL = open)" vertex="1">
+          <mxGeometry height="26" width="250" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_5" parent="recipe_version" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="change_note   VARCHAR(255)" vertex="1">
+          <mxGeometry height="26" width="250" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="allergen" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="allergen" vertex="1">
+          <mxGeometry height="84" width="250" x="1040" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="allergen_0" parent="allergen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="allergen_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="allergen_1" parent="allergen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name   VARCHAR(100) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_allergen" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="ingredient_allergen" vertex="1">
+          <mxGeometry height="84" width="250" x="740" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_allergen_0" parent="ingredient_allergen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="ingredient_id   INT   [PK,FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ingredient_allergen_1" parent="ingredient_allergen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="allergen_id   INT   [PK,FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_ingredient" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#2E7D32;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="recipe_version_ingredient" vertex="1">
+          <mxGeometry height="136" width="300" x="420" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_ingredient_0" parent="recipe_version_ingredient" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="recipe_version_ingredient_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="300" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_ingredient_1" parent="recipe_version_ingredient" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="recipe_version_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="300" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_ingredient_2" parent="recipe_version_ingredient" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="ingredient_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="300" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="recipe_version_ingredient_3" parent="recipe_version_ingredient" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="quantity   DECIMAL(10,2) kg/100kg" vertex="1">
+          <mxGeometry height="26" width="300" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="supplier" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="ingredient_lot" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="ingredient" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ingredient_lot" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="ingredient" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" target="ingredient_allergen" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="allergen" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.55;entryDx=0;entryDy=0;" target="ingredient_allergen" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="recipe" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="recipe_version" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="recipe_version" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" target="recipe_version_ingredient" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="ingredient" style="html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="recipe_version_ingredient" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="632" y="500" />
+              <mxPoint x="480" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="production_batch" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#C55A11;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="production_batch" vertex="1">
+          <mxGeometry height="162" width="250" x="420" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="production_batch_0" parent="production_batch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="batch_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="production_batch_1" parent="production_batch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="batch_code   VARCHAR(30) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="production_batch_2" parent="production_batch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="recipe_version_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="production_batch_3" parent="production_batch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="production_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="production_batch_4" parent="production_batch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="quantity   DECIMAL(10,2) kg" vertex="1">
+          <mxGeometry height="26" width="250" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="batch_input" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#C55A11;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="batch_input" vertex="1">
+          <mxGeometry height="136" width="250" x="1040" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="batch_input_0" parent="batch_input" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="batch_input_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="batch_input_1" parent="batch_input" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="batch_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="batch_input_2" parent="batch_input" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="lot_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="batch_input_3" parent="batch_input" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="quantity   DECIMAL(10,2) kg" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="rework" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#C55A11;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="rework" vertex="1">
+          <mxGeometry height="162" width="250" x="420" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="rework_0" parent="rework" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="rework_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="rework_1" parent="rework" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="source_batch_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="rework_2" parent="rework" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="target_batch_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="rework_3" parent="rework" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="quantity   DECIMAL(10,2) kg" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="rework_4" parent="rework" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="rework_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="recipe_version" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" target="production_batch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="production_batch" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.64;entryY=1;entryDx=0;entryDy=0;" target="batch_input" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ingredient_lot" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="batch_input" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="256" />
+              <mxPoint x="1330" y="588" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="production_batch" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="rework" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="production_batch" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" target="rework" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="product" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#6A1B9A;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="product" vertex="1">
+          <mxGeometry height="188" width="250" x="40" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="product_0" parent="product" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="product_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="product_1" parent="product" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="sku_code   VARCHAR(20) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="product_2" parent="product" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="product_name   VARCHAR(80)" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="product_3" parent="product" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="recipe_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="product_4" parent="product" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="net_weight_g   INT" vertex="1">
+          <mxGeometry height="26" width="250" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="product_5" parent="product" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="shelf_life_days   INT" vertex="1">
+          <mxGeometry height="26" width="250" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="pack" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#6A1B9A;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="pack" vertex="1">
+          <mxGeometry height="188" width="250" x="740" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="pack_0" parent="pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="pack_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pack_1" parent="pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="pack_code   VARCHAR(20) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="pack_2" parent="pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="batch_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pack_3" parent="pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="product_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="pack_4" parent="pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="packed_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="pack_5" parent="pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="best_before_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-26" edge="1" parent="1" source="pallet" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;" target="h8y13tGUOyxgqOg8i39f-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#6A1B9A;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="pallet" vertex="1">
+          <mxGeometry height="110" width="250" x="1040" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_0" parent="pallet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="pallet_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_1" parent="pallet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="pallet_code   VARCHAR(20) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_2" parent="pallet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="built_date   DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_pack" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#6A1B9A;fontColor=#FFFFFF;strokeColor=#000000;swimlaneFillColor=#FFFFFF;" value="pallet_pack" vertex="1">
+          <mxGeometry height="110" width="250" x="740" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_pack_0" parent="pallet_pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="pallet_pack_id   INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_pack_1" parent="pallet_pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="pallet_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_pack_2" parent="pallet_pack" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="pack_id   INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="recipe" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="product" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="production_batch" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="pack" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="705" y="841" />
+              <mxPoint x="705" y="1287" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="product" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" target="pack" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="pallet" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="pallet_pack" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1165" y="1575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="pack" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=12;endArrow=ERzeroToOne;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pallet_pack" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-1" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=light-dark(#0050EF,#8868FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#FFFFFF);" value="distributor" vertex="1">
+          <mxGeometry height="110" width="250" x="1940" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-2" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="distributor_id INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-4" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name VARCHAR(100) " vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-5" parent="h8y13tGUOyxgqOg8i39f-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="location VARCHAR(500)" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-28" edge="1" parent="1" source="h8y13tGUOyxgqOg8i39f-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="h8y13tGUOyxgqOg8i39f-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-9" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=light-dark(#0050EF,#8868FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#FFFFFF);" value="shop" vertex="1">
+          <mxGeometry height="110" width="250" x="1930" y="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-10" parent="h8y13tGUOyxgqOg8i39f-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="shop_id INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-11" parent="h8y13tGUOyxgqOg8i39f-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="name VARCHAR(100) " vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-12" parent="h8y13tGUOyxgqOg8i39f-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="location VARCHAR(500)" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-27" edge="1" parent="1" source="h8y13tGUOyxgqOg8i39f-13" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERmandOne;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="h8y13tGUOyxgqOg8i39f-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-13" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=light-dark(#0050EF,#8868FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#FFFFFF);" value="shipment" vertex="1">
+          <mxGeometry height="110" width="250" x="1540" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-14" parent="h8y13tGUOyxgqOg8i39f-13" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=4;fontSize=12;" value="shipment_id INT   [PK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-16" parent="h8y13tGUOyxgqOg8i39f-13" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="distributor_id INT [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-15" parent="h8y13tGUOyxgqOg8i39f-13" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="shipment_date DATE" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-17" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#FFFFFF;fillColor=light-dark(#0050EF,#8868FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#FFFFFF);" value="shipment_pallet" vertex="1">
+          <mxGeometry height="110" width="250" x="1470" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-23" parent="h8y13tGUOyxgqOg8i39f-17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=4" value="pallet_id INT [PK,FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-18" parent="h8y13tGUOyxgqOg8i39f-17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=0;fontSize=12;" value="shipment_id INT   [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-20" parent="h8y13tGUOyxgqOg8i39f-17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;" value="shop_id INT [FK]" vertex="1">
+          <mxGeometry height="26" width="250" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="h8y13tGUOyxgqOg8i39f-25" edge="1" parent="1" source="h8y13tGUOyxgqOg8i39f-13" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=ERoneToMany;startArrow=ERmandOne;endFill=0;startFill=0;endSize=12;startSize=12;strokeWidth=1.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="h8y13tGUOyxgqOg8i39f-18" value="">
+          <mxGeometry relative="1" x="-0.8178" as="geometry">
+            <Array as="points">
+              <mxPoint x="1665" y="1437" />
+              <mxPoint x="1810" y="1437" />
+              <mxPoint x="1810" y="1301" />
+            </Array>
+            <mxPoint x="1650" y="1460" as="sourcePoint" />
+            <mxPoint x="1720" y="1197.38" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
